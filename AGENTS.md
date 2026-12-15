@@ -82,6 +82,7 @@ Create a folder only when the first file needs it. No empty folders, no placehol
 ## Workflow
 
 - Commits follow Conventional Commits: `feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `test:`, `ci:`.
+- Commit messages and PR descriptions must never mention Claude or carry AI attribution trailers. `commit-msg` and CI reject them.
 - `pre-commit` runs ESLint and Prettier on staged files. `commit-msg` runs commitlint. `pre-push` runs type checks.
 - Never bypass hooks with `--no-verify`.
 - Before finishing a task, run: `pnpm format:check && pnpm lint && pnpm check-types && pnpm build`.

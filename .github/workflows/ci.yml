@@ -23,7 +23,18 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - if: github.event_name == 'pull_request'
-        run: pnpm exec commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
+        env:
+          RANGE: ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
+          PR_TEXT: ${{ github.event.pull_request.title }} ${{ github.event.pull_request.body }}
+        run: |
+          if git log --format="%an %ae %cn %ce %B" "$RANGE" | grep -qi claude; then
+            echo "Commits must not mention Claude." >&2
+            exit 1
+          if printf "%s" "$PR_TEXT" | grep -qi claude; then
+            echo "Pull request must not mention Claude." >&2
+            exit 1
+          fi
+          pnpm exec commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm check-types
