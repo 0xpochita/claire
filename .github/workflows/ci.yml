@@ -30,6 +30,7 @@ jobs:
           if git log --format="%an %ae %cn %ce %B" "$RANGE" | grep -qi claude; then
             echo "Commits must not mention Claude." >&2
             exit 1
+          fi
           if printf "%s" "$PR_TEXT" | grep -qi claude; then
             echo "Pull request must not mention Claude." >&2
             exit 1
