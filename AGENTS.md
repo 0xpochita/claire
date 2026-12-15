@@ -92,11 +92,12 @@ Create a folder only when the first file needs it. No empty folders, no placehol
 
 Domain knowledge lives in `skills/<skill-name>/SKILL.md` with details in `references/`. Read the matching skill before working on that domain. `.claude/skills` links to this folder.
 
-| Skill                            | Use for                                                        |
-| -------------------------------- | -------------------------------------------------------------- |
-| `near-intents`                   | NEAR Intents overview, chains, assets, fees, security, bridges |
-| `near-intents-1click-api`        | Cross-chain swaps through the 1Click Swap API                  |
-| `near-intents-agent-api`         | AI agent wallets with owner-signed policies and grants         |
-| `near-intents-market-makers`     | Solvers, Message Bus quotes, confidential relay                |
-| `near-intents-verifier-contract` | Direct on-chain intents on `intents.near`                      |
-| `near-intents-devkit`            | React swap widget and Intents SDK                              |
+| Skill                            | Use for                                                              |
+| -------------------------------- | -------------------------------------------------------------------- |
+| `near-intents`                   | NEAR Intents overview, chains, assets, fees, security, bridges       |
+| `near-intents-1click-api`        | Cross-chain swaps through the 1Click Swap API                        |
+| `near-intents-agent-api`         | AI agent wallets with owner-signed policies and grants               |
+| `near-intents-market-makers`     | Solvers, Message Bus quotes, confidential relay                      |
+| `near-intents-verifier-contract` | Direct on-chain intents on `intents.near`                            |
+| `near-intents-devkit`            | React swap widget and Intents SDK                                    |
+| `flap-sh`                        | Flap Pool Launch on BNB Chain: launchers, vaults, indexer, addresses |
