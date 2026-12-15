@@ -1,6 +1,7 @@
 import "./globals.css";
 
 import type { Metadata } from "next";
+import { Saira_Semi_Condensed } from "next/font/google";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
@@ -14,15 +15,23 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
 });
 
+const saira = Saira_Semi_Condensed({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-display",
+});
+
 export const metadata: Metadata = {
   title: "Claire",
-  description: "Claire",
+  description: "Autonomous cross-chain agents powered by NEAR Intents.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>{children}</body>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${saira.variable}`}>
+        {children}
+      </body>
     </html>
   );
 }
