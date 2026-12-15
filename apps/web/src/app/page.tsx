@@ -1,10 +1,12 @@
-import { Button } from "@repo/ui/button";
+import { Hero, SiteHeader } from "@/features/landing";
 
 export default function HomePage() {
   return (
-    <main>
-      <h1>Claire</h1>
-      <Button>Get started</Button>
-    </main>
+    <>
+      <SiteHeader />
+      <main>
+        <Hero />
+      </main>
+    </>
   );
 }
