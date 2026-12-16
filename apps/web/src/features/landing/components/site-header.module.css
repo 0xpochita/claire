@@ -32,14 +32,14 @@
   top: -0.75rem;
   left: 50%;
   display: flex;
-  width: min(50%, 46rem);
+  width: clamp(34rem, 50%, 46rem);
   height: calc(100% + 0.75rem);
   transform: translateX(-50%);
 }
 
 .corner {
   flex: none;
-  width: 4rem;
+  width: 5rem;
   height: 100%;
   fill: #ffffff;
 }
