@@ -1,11 +1,14 @@
 .strip {
-  position: relative;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
   z-index: 1;
-  width: var(--frame-width);
-  margin-inline: auto;
-  padding: 2rem 0 2.5rem;
-  border-top: 1px solid var(--line);
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: min(78%, 60rem);
+  transform: translateX(-50%);
 }
 
 .label {
@@ -13,16 +16,65 @@
   font-size: 0.875rem;
 }
 
+.notch {
+  display: flex;
+  width: 100%;
+  height: 5rem;
+}
+
+.corner {
+  flex: none;
+  width: 5rem;
+  height: 100%;
+  fill: #ffffff;
+  transform: scaleY(-1);
+}
+
+.cornerEnd {
+  transform: scale(-1, -1);
+}
+
 .list {
   display: flex;
-  flex-wrap: wrap;
+  flex: 1;
+  align-items: center;
   justify-content: center;
-  gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
-  margin-top: 1.25rem;
-  color: rgb(255 255 255 / 55%);
+  gap: 0.75rem clamp(1rem, 2vw, 2rem);
+  margin-inline: -1px;
+  padding-bottom: 0.75rem;
+  background: #ffffff;
+  color: rgb(5 5 10 / 60%);
   font-family: var(--font-display);
-  font-size: clamp(1rem, 0.6vw + 0.875rem, 1.375rem);
+  font-size: clamp(0.875rem, 0.4vw + 0.75rem, 1rem);
   letter-spacing: 0.04em;
   list-style: none;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .strip {
+    position: static;
+    width: auto;
+    padding: 1.25rem 1rem 2rem;
+    transform: none;
+  }
+
+  .label {
+    color: rgb(5 5 10 / 60%);
+  }
+
+  .notch {
+    height: auto;
+  }
+
+  .corner {
+    display: none;
+  }
+
+  .list {
+    flex-wrap: wrap;
+    padding-bottom: 0;
+    white-space: normal;
+  }
 }
