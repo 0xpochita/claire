@@ -3,6 +3,8 @@ name: claire-router
 description: Integrates the Claire private payments router (@claire/router), one SDK that quotes Privacy Pools, Hinkal, NEAR Intents, AnomaPay and Zama in parallel, ranks them by privacy, speed and cost, executes the chosen route and returns a privacy receipt (hides, leaks, trust, txHash, simulated). Covers createRouter options (network, provider, fetch, simulate, endpoints, anomaPay), router.quote, router.send, router.execute, ROUTES, NETWORKS, simulation with eth_simulateV1, the Nym mix-fetch transport and self-hosted Next.js proxies for RPC, LiFi, IPFS, 1Click and prices. Use when adding private sends, shields, unshields, swaps or yield to a dApp with Claire.
 ---
 
+Hosted app: https://claire-bnb.vercel.app · Docs: https://claire-bnb.vercel.app/docs · Agent docs: https://claire-bnb.vercel.app/llms-full.txt
+
 # Claire router
 
 Claire is a private payments router for EVM chains. One call to `router.quote` asks every privacy route for terms at once; every answer has the same shape (what arrives, fee, ETA, what is hidden, what stays public, who is trusted). `router.send` executes the chosen quote and returns a `PrivacyReceipt`. All HTTP goes through one injectable `fetch`, so the Nym mixnet can hide the user's IP.

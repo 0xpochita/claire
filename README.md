@@ -19,6 +19,8 @@
 </p>
 
 <p align="center">
+  <a href="https://claire-bnb.vercel.app"><img src="https://img.shields.io/badge/Live_App-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live app on Vercel" /></a>
+  <a href="https://claire-bnb.vercel.app/docs"><img src="https://img.shields.io/badge/Docs-claire--bnb-111111?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Claire docs" /></a>
   <img src="https://img.shields.io/badge/BNB_Chain-Private_Router-F0B90B?style=for-the-badge&logo=binance&logoColor=white" alt="BNB Chain private router" />
   <img src="https://img.shields.io/badge/Privacy_Routes-5-111111?style=for-the-badge" alt="Five privacy routes" />
   <img src="https://img.shields.io/badge/Nym-Mixnet-1A1A1A?style=for-the-badge" alt="Nym mixnet" />
@@ -29,7 +31,7 @@
 <p align="center">
   <a href="#routes">Routes</a> ·
   <a href="#sdk">SDK</a> ·
-  <a href="#docs-and-ai-agents">Docs</a> ·
+  <a href="https://claire-bnb.vercel.app/docs">Docs</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#evidence">Evidence</a> ·
   <a href="#setup">Setup</a>
@@ -46,6 +48,8 @@ Every app request can travel through the **Nym mixnet**, so the RPC, relayers an
 > - **Inside a route** → sender, receiver and amount stay hidden as far as that protocol allows.
 > - **Between routes** → Claire never moves funds pool to pool, because leaving one pool and entering another links you.
 
+**Live app: <https://claire-bnb.vercel.app>** · **Docs: <https://claire-bnb.vercel.app/docs>**
+
 Nothing here is audited. Use a fresh wallet and small amounts.
 
 ---
@@ -60,7 +64,7 @@ Nothing here is audited. Use a fresh wallet and small amounts.
 
 The landing page walks through the router, the protocols it aggregates and the receipt every payment produces.
 
-[Launch app](#setup) · [Routes](#routes)
+[Launch app](https://claire-bnb.vercel.app/app) · [Docs](https://claire-bnb.vercel.app/docs)
 
 </td>
 <td width="50%">
@@ -222,13 +226,13 @@ The package lives in this monorepo and installs as a workspace dependency today.
 
 ## Docs and AI agents
 
-Full documentation lives at [`/docs`](apps/web/src/features/docs) in the app: quickstart, how routing works, the SDK reference, one page per route, privacy receipts, the Nym transport and self-hosted proxies.
+Full documentation lives at **[claire-bnb.vercel.app/docs](https://claire-bnb.vercel.app/docs)**: [quickstart](https://claire-bnb.vercel.app/docs/quickstart), [how routing works](https://claire-bnb.vercel.app/docs/how-routing-works), the [SDK reference](https://claire-bnb.vercel.app/docs/create-router), one page per route, [privacy receipts](https://claire-bnb.vercel.app/docs/privacy-receipts), the [Nym transport](https://claire-bnb.vercel.app/docs/nym-mixnet) and [self-hosted proxies](https://claire-bnb.vercel.app/docs/self-hosting).
 
 Building with an AI coding agent:
 
 - **Agent skill** in [`skills/claire-router`](skills/claire-router/SKILL.md) with the full API, route table, proxy handlers and troubleshooting.
-- **`/llms.txt`** and **`/llms-full.txt`** served by the app, generated from the same pages as the docs.
-- **Use with AI agents** page at `/docs/use-with-ai-agents` with a ready-made integration prompt and an `AGENTS.md` snippet.
+- **[llms.txt](https://claire-bnb.vercel.app/llms.txt)** and **[llms-full.txt](https://claire-bnb.vercel.app/llms-full.txt)**, generated from the same pages as the docs.
+- **[Use with AI agents](https://claire-bnb.vercel.app/docs/use-with-ai-agents)** with a ready-made integration prompt and an `AGENTS.md` snippet.
 
 ```bash
 npx skills add 0xpochita/claire --skill claire-router
@@ -313,7 +317,7 @@ cp apps/web/.env.example apps/web/.env.local
 pnpm dev
 ```
 
-Open <http://localhost:3000/app> and connect a wallet.
+Open <http://localhost:3000/app> and connect a wallet, or use the hosted app at <https://claire-bnb.vercel.app/app>.
 
 ### Checks
 
