@@ -102,3 +102,4 @@ Domain knowledge lives in `skills/<skill-name>/SKILL.md` with details in `refere
 | `near-intents-devkit`            | React swap widget and Intents SDK                                         |
 | `flap-sh`                        | Flap Pool Launch on BNB Chain: launchers, vaults, indexer, addresses      |
 | `privacy-pools`                  | Privacy Pools v2: SDK, deposits, ASP, relayer withdrawals, BNB deployment |
+| `claire-router`                  | Integrating the Claire private router SDK                                 |
