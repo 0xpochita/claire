@@ -1,0 +1,88 @@
+.root {
+  position: relative;
+}
+
+.account,
+.connect {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.account {
+  background: transparent;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.connect {
+  border-color: var(--text);
+  background: var(--text);
+  color: #000;
+}
+
+.connect:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ok,
+.warn {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #3ddc84;
+}
+
+.warn {
+  background: #f5c542;
+}
+
+.menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  display: flex;
+  min-width: 14rem;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.8rem;
+  background: var(--card);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 45%);
+}
+
+.menu button {
+  padding: 0.6rem 0.7rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu button:hover {
+  background: var(--chip);
+}
+
+.status,
+.error {
+  padding: 0.5rem 0.7rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.error {
+  color: #ff8a8a;
+}
