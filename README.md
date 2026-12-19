@@ -19,7 +19,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/BNB_Chain-Mainnet_%2B_Testnet-F0B90B?style=for-the-badge&logo=binance&logoColor=white" alt="BNB Chain mainnet and testnet" />
+  <img src="https://img.shields.io/badge/BNB_Chain-Private_Router-F0B90B?style=for-the-badge&logo=binance&logoColor=white" alt="BNB Chain private router" />
+  <img src="https://img.shields.io/badge/Privacy_Routes-5-111111?style=for-the-badge" alt="Five privacy routes" />
   <img src="https://img.shields.io/badge/Nym-Mixnet-1A1A1A?style=for-the-badge" alt="Nym mixnet" />
   <img src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
   <img src="https://img.shields.io/badge/viem-2-1E1E1E?style=for-the-badge" alt="viem 2" />
@@ -27,6 +28,8 @@
 
 <p align="center">
   <a href="#routes">Routes</a> ·
+  <a href="#sdk">SDK</a> ·
+  <a href="#docs-and-ai-agents">Docs</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#evidence">Evidence</a> ·
   <a href="#setup">Setup</a>
@@ -42,11 +45,6 @@ Every app request can travel through the **Nym mixnet**, so the RPC, relayers an
 >
 > - **Inside a route** → sender, receiver and amount stay hidden as far as that protocol allows.
 > - **Between routes** → Claire never moves funds pool to pool, because leaving one pool and entering another links you.
-
-Claire runs on two networks, switchable from the navbar:
-
-- **Testnet** runs real transactions with free funds (Zama on BSC testnet, Privacy Pools on Sepolia).
-- **Mainnet** runs on BNB Chain in **simulation mode** by default: real quotes, real balances, real proofs and `eth_simulateV1` against live state, with nothing signed or sent. Switch the toggle to **Live funds** when you are ready.
 
 Nothing here is audited. Use a fresh wallet and small amounts.
 
@@ -72,15 +70,15 @@ The landing page walks through the router, the protocols it aggregates and the r
 <tr>
 <td width="50%" valign="middle">
 
-### Testnet or mainnet in one click
+### Every privacy protocol in one quote
 
-Switch networks from the navbar. Mainnet turns on simulation mode, the token list follows the network, and yield vaults load live from Aave and the pools.
+Type an amount once. Claire asks Privacy Pools, Hinkal, NEAR Intents, AnomaPay and Zama in parallel, ranks every answer by privacy, speed and cost, and shows what each route hides and what stays public.
 
-[Networks](#networks-and-simulation) · [Architecture](#architecture)
+[Routes](#routes) · [Architecture](#architecture)
 
 </td>
 <td width="50%">
-  <img src="apps/web/public/claire-gif/claire-app.gif" alt="Switching from testnet to mainnet, opening the token picker and browsing live yield vaults" width="100%" />
+  <img src="apps/web/public/claire-gif/claire-routes.gif" alt="One swap quoted across Privacy Pools, Hinkal, NEAR Intents, AnomaPay and Zama with the best route picked" width="100%" />
 </td>
 </tr>
 <tr>
@@ -94,7 +92,7 @@ Spend a shielded note and swap in one relayed proof. On BNB Chain the router ran
 
 </td>
 <td width="50%">
-  <img src="apps/web/public/claire-gif/sim-m-pp-swap.png" alt="Simulated Privacy Pools swap receipt on BNB Chain mainnet" width="100%" />
+  <img src="apps/web/public/claire-gif/sim-m-pp-swap.png" alt="Privacy Pools swap receipt on BNB Chain" width="100%" />
 </td>
 </tr>
 <tr>
@@ -102,7 +100,7 @@ Spend a shielded note and swap in one relayed proof. On BNB Chain the router ran
 
 ### Private yield on Aave
 
-Deposit USDT into the ppUSDT vault. The simulation generated a real deposit proof, then ran the approve and the vault deposit against BNB Chain mainnet state.
+Deposit USDT into the ppUSDT vault. The simulation generated a real deposit proof, then ran the approve and the vault deposit against live BNB Chain state.
 
 [Evidence](#evidence)
 
@@ -135,16 +133,16 @@ One router with one interface. Every route answers the same question in the same
 
 ## Routes
 
-| Route            | Network                    | Shield | Send | Unshield | Swap                | Yield    | Hides                             | Public                    | Trust                 |
-| ---------------- | -------------------------- | ------ | ---- | -------- | ------------------- | -------- | --------------------------------- | ------------------------- | --------------------- |
-| Privacy Pools v2 | BNB Chain mainnet, Sepolia | ✓      | ✓    | ✓        | ✓ RelaySwaps + LiFi | ✓ ppUSDT | sender, receiver, amount          | deposit into the pool     | ASP approval, relayer |
-| Hinkal           | BNB Chain mainnet          | ✓      | ✓    | ✓        | ✓ LiFi              |          | sender, receiver, amount          | deposit into the pool     | proving enclave       |
-| NEAR Intents     | BNB Chain mainnet          |        | ✓    |          | ✓ 1Click            |          | swap details on the private shard | origin deposit and payout | permissioned shard    |
-| AnomaPay         | backend access pending     | ✓      | ✓    | ✓        | ✓ Bebop             |          | sender, receiver, amount          | Permit2 deposit           | prover backend        |
-| Zama             | BSC testnet                | ✓      | ✓    | ✓        |                     |          | amount, balance                   | sender and receiver       | KMS threshold         |
-| Nym              | every request              |        |      |          |                     |          | IP address                        | gateway connection        | mixnet                |
+| Route            | Chain                  | Shield | Send | Unshield | Swap                | Yield    | Hides                             | Public                    | Trust                 |
+| ---------------- | ---------------------- | ------ | ---- | -------- | ------------------- | -------- | --------------------------------- | ------------------------- | --------------------- |
+| Privacy Pools v2 | BNB Chain, Ethereum    | ✓      | ✓    | ✓        | ✓ RelaySwaps + LiFi | ✓ ppUSDT | sender, receiver, amount          | deposit into the pool     | ASP approval, relayer |
+| Hinkal           | BNB Chain              | ✓      | ✓    | ✓        | ✓ LiFi              |          | sender, receiver, amount          | deposit into the pool     | proving enclave       |
+| NEAR Intents     | BNB Chain              |        | ✓    |          | ✓ 1Click            |          | swap details on the private shard | origin deposit and payout | permissioned shard    |
+| AnomaPay         | backend access pending | ✓      | ✓    | ✓        | ✓ Bebop             |          | sender, receiver, amount          | Permit2 deposit           | prover backend        |
+| Zama             | BNB Chain              | ✓      | ✓    | ✓        |                     |          | amount, balance                   | sender and receiver       | KMS threshold         |
+| Nym              | every request          |        |      |          |                     |          | IP address                        | gateway connection        | mixnet                |
 
-Routes that cannot serve a request still answer, with the reason: `Mainnet only`, `Swaps are not supported`, `Backend access pending`.
+Routes that cannot serve a request still answer, with the reason, for example `Swaps are not supported` or `Backend access pending`.
 
 ---
 
@@ -154,8 +152,8 @@ Routes that cannot serve a request still answer, with the reason: `Mainnet only`
 - **Send, shield, unshield, swap and yield** from one screen each.
 - **Private swap through Privacy Pools** (`prepareSwapQuote` then `relayWithdrawAndSwap`), with Hinkal and NEAR Intents as alternatives.
 - **Private yield** on Aave through Privacy Pools ppUSDT, with APY and TVL read live from chain.
-- **Privacy receipt** for every payment, stored locally per network and account.
-- **Testnet and mainnet switch** in the navbar, with **simulation mode** on mainnet by default.
+- **Privacy receipt** for every payment, stored locally per account.
+- **Simulation** of every route against live chain state before any funds move.
 - **Wallet** through any injected EIP-1193 wallet, with chain checks, chain switching, copy and disconnect.
 - **Live balances and prices** read from chain and from the NEAR Intents token feed. No mock data.
 - **Nym mixnet** transport with a live status, routed and direct call counters.
@@ -176,7 +174,65 @@ Routes that cannot serve a request still answer, with the reason: `Mainnet only`
 | Zama            | `@zama-fhe/sdk` 3.9.2                                             |
 | Network privacy | `@nymproject/mix-fetch` 3.1.2                                     |
 | Validation      | zod 4 at every boundary                                           |
+| SDK             | `@claire/router` workspace package                                |
 | Monorepo        | pnpm workspaces, Turborepo, ESLint, Prettier, Husky, commitlint   |
+
+---
+
+## SDK
+
+The router ships as `@claire/router`, the same package the app runs on. Quote every private route, send the best one and show the receipt in a few lines.
+
+```bash
+pnpm add @claire/router
+```
+
+```ts
+import { createRouter } from "@claire/router";
+
+const router = createRouter({ network, provider: window.ethereum });
+
+const [best] = await router.quote({
+  kind: "send",
+  chain: "bnb",
+  token: "USDT",
+  amount: 25_000000000000000000n,
+  recipient: "0x2d4b…0e58",
+  account,
+});
+
+const receipt = await router.send(best, { account });
+
+receipt.hides;
+receipt.leaks;
+receipt.txHash;
+```
+
+| Export                           | What it does                                                                                                     |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `createRouter(options)`          | One router over every route, with optional `fetch` (pass Nym `mixFetch`), `simulate` and self-hosted `endpoints` |
+| `router.quote(request)`          | Quotes every route in parallel and returns them ranked, with a reason for each unavailable route                 |
+| `router.send(quote, options)`    | Runs the chosen route and resolves to a privacy receipt, with `onStep` progress                                  |
+| `router.execute(quote, options)` | The same run as an async generator of steps                                                                      |
+| `ROUTES`                         | Route metadata: what each route hides, leaks and trusts                                                          |
+
+The package lives in this monorepo and installs as a workspace dependency today. The npm release is coming.
+
+---
+
+## Docs and AI agents
+
+Full documentation lives at [`/docs`](apps/web/src/features/docs) in the app: quickstart, how routing works, the SDK reference, one page per route, privacy receipts, the Nym transport and self-hosted proxies.
+
+Building with an AI coding agent:
+
+- **Agent skill** in [`skills/claire-router`](skills/claire-router/SKILL.md) with the full API, route table, proxy handlers and troubleshooting.
+- **`/llms.txt`** and **`/llms-full.txt`** served by the app, generated from the same pages as the docs.
+- **Use with AI agents** page at `/docs/use-with-ai-agents` with a ready-made integration prompt and an `AGENTS.md` snippet.
+
+```bash
+npx skills add 0xpochita/claire --skill claire-router
+```
 
 ---
 
@@ -206,53 +262,30 @@ flowchart TB
   PP & HK & NI & AP & ZM --> NYM
   NYM --> RPC & OC & LF & IP & PR
   PP & HK & NI & ZM --> W
-  RPC --> Chains[(BNB Chain · BSC testnet · Ethereum · Sepolia · Base)]
+  RPC --> Chains[(BNB Chain · Ethereum · Base)]
   OC --> OneClick[(1Click API)]
   LF --> LiFi[(LiFi)]
   IP --> IPFS[(IPFS circuit artifacts)]
 ```
 
-Every adapter implements one contract:
-
-```ts
-type RouteAdapter = {
-  id: RouteId;
-  unsupportedReason: (intent, network) => string | null;
-  quote: (intent, context) => Promise<AdapterQuote>;
-  execute: (intent, quote, context) => AsyncGenerator<ExecutionStep, ExecutionResult>;
-};
-```
-
-`execute` yields each step (approve, sign, prove, relay, confirm), which drives the confirm dialog with real progress. In simulation mode the same generator runs every check it can without a signature and returns `simulated: true` with a list of checks.
+Every route implements one adapter contract inside `@claire/router`. `execute` yields each step (approve, sign, prove, relay, confirm), which drives the confirm dialog with real progress. In simulation the same generator runs every check it can without a signature and returns `simulated: true` with a list of checks.
 
 ```
+packages/router/        @claire/router SDK: createRouter, adapters, scoring, prices, routes
 apps/web/src/
-  config/            env validation, testnet and mainnet network config
-  features/network/  Nym tunnel, network switch, simulation toggle, RPC proxy
-  features/wallet/   injected wallet, public clients, connect menu
-  features/payments/ adapters, router, scoring, receipts, prices, screens
-  app/api/           rpc, one-click, lifi, ipfs, prices
+  features/payments/    screens, quotes, receipts, yield, prices
+  features/network/     Nym tunnel and RPC proxy
+  features/wallet/      injected wallet and connect menu
+  features/docs/        docs pages, search, llms.txt
+  app/api/              rpc, one-click, lifi, ipfs, prices
+skills/claire-router/   agent skill for integrating the SDK
 ```
-
----
-
-## Networks and simulation
-
-|             | Testnet               | Mainnet                                            |
-| ----------- | --------------------- | -------------------------------------------------- |
-| Home chain  | BSC testnet (97)      | BNB Chain (56)                                     |
-| Also        | Sepolia, Base Sepolia | Ethereum, Base                                     |
-| Live routes | Zama, Privacy Pools   | Privacy Pools, Hinkal, NEAR Intents                |
-| Execution   | real transactions     | simulation by default, live funds on toggle        |
-| Safety      |                       | per payment USD cap (`NEXT_PUBLIC_MAX_USD_PER_TX`) |
-
-Simulation never sends a transaction, never asks for a signature that can move funds and never calls a relayer or deposit endpoint. It reads balances, fetches real quotes and fees, builds the first on-chain calls and runs them through `eth_simulateV1` from your address.
 
 ---
 
 ## Evidence
 
-All runs below used a public BNB Chain address on mainnet in simulation mode, through the real app in a headless browser with a read-only test wallet that refuses every signature.
+All runs below used a public BNB Chain address in simulation, through the real app in a headless browser with a read-only test wallet that refuses every signature.
 
 | Flow                 | Route         | Result                                                                 |
 | -------------------- | ------------- | ---------------------------------------------------------------------- |
@@ -263,8 +296,6 @@ All runs below used a public BNB Chain address on mainnet in simulation mode, th
 | Swap 5 USDT → BNB    | NEAR Intents  | dry quote 0.010929 BNB, transfer succeeds using 26,903 gas             |
 | Send 5 USDT          | Hinkal        | approve to Hinkal succeeds using 46,194 gas                            |
 | Swap 5 USDT → BNB    | Hinkal        | 0.010951 BNB                                                           |
-
-On testnet, Zama shield, send and unshield and Privacy Pools shield and send on Sepolia all reached the wallet prompt (approve, permit or key signature). The test wallet refused there by design.
 
 <p>
   <img src="apps/web/public/claire-gif/sim-m-pp-shield.png" alt="Simulated Privacy Pools shield" width="49%" />
@@ -282,7 +313,7 @@ cp apps/web/.env.example apps/web/.env.local
 pnpm dev
 ```
 
-Open <http://localhost:3000/app>, connect a wallet and pick a network.
+Open <http://localhost:3000/app> and connect a wallet.
 
 ### Checks
 
@@ -294,8 +325,7 @@ pnpm format:check && pnpm lint && pnpm check-types && pnpm build
 
 | Variable                                                                                        | Side   | Needed for                                                                       |
 | ----------------------------------------------------------------------------------------------- | ------ | -------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_NETWORK`                                                                           | public | default network, `testnet` or `mainnet`                                          |
-| `NEXT_PUBLIC_MAX_USD_PER_TX`                                                                    | public | per payment cap on mainnet                                                       |
+| `NEXT_PUBLIC_MAX_USD_PER_TX`                                                                    | public | per payment USD cap                                                              |
 | `RPC_URL_56`, `RPC_URL_97`, `RPC_URL_1`, `RPC_URL_8453`, `RPC_URL_84532`, `RPC_URL_11155111`    | server | private RPCs. Privacy Pools on BNB Chain needs an archive RPC with `eth_getLogs` |
 | `LIFI_API_KEY`, `LIFI_INTEGRATOR`                                                               | server | higher LiFi limits for Privacy Pools swaps                                       |
 | `ONE_CLICK_JWT`                                                                                 | server | NEAR Intents partner key, lower fees and confidential quotes                     |
@@ -321,6 +351,7 @@ Every route without its variables answers with a reason instead of breaking the 
 - AnomaPay on BNB Chain once backend access is granted
 - Shielded balance view per route
 - Nym routing report page (flows, source IP, bypass check, latency)
+- `@claire/router` on npm
 - Claim links and an embeddable pay button
 
 ---
