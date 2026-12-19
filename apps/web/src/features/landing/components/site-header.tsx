@@ -1,41 +1,92 @@
 import Link from "next/link";
 
-import { ArrowRightIcon } from "./arrow-right-icon";
+import { BrandLogo, type BrandName } from "./brand-logo";
+import { ChevronIcon } from "./chevron-icon";
 import { LogoMark } from "./logo-mark";
-import { NotchCorner } from "./notch-corner";
 import styles from "./site-header.module.css";
 
-const NAV_ITEMS = [
-  { label: "Product", href: "#product" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Documentation", href: "#documentation" },
-  { label: "Blog", href: "#blog" },
+type MenuLink = {
+  label: string;
+  href: string;
+  description?: string;
+  logo?: BrandName;
+};
+
+const GITHUB_URL = "https://github.com/0xpochita/claire";
+
+const MENUS: { label: string; links: MenuLink[] }[] = [
+  {
+    label: "Product",
+    links: [
+      { label: "How it works", href: "#how-it-works", description: "Payment flows step by step" },
+      { label: "Routes", href: "#routes", description: "Supported privacy protocols" },
+      { label: "FAQ", href: "#faq", description: "Frequently asked questions" },
+    ],
+  },
+  {
+    label: "Routes",
+    links: [
+      { label: "Privacy Pools", href: "https://docs.privacypools.com", logo: "Privacy Pools" },
+      { label: "AnomaPay", href: "https://anoma.net", logo: "AnomaPay" },
+      { label: "Zama", href: "https://docs.zama.ai", logo: "Zama" },
+      { label: "Hinkal", href: "https://hinkal.io", logo: "Hinkal" },
+      { label: "Nym", href: "https://nym.com/docs", logo: "Nym" },
+      { label: "NEAR Intents", href: "https://docs.near-intents.org", logo: "NEAR Intents" },
+    ],
+  },
+  {
+    label: "Developers",
+    links: [
+      { label: "API & SDK", href: "#how-it-works", description: "Typed quotes from one router" },
+      { label: "GitHub", href: GITHUB_URL, description: "Source code" },
+    ],
+  },
 ];
 
 export function SiteHeader() {
   return (
     <header className={styles.header}>
-      <Link href="/" className={styles.brand} aria-label="Claire home">
-        <LogoMark className={styles.logo} />
-        <span>Claire</span>
-      </Link>
-      <div className={styles.notch}>
-        <NotchCorner className={styles.corner} />
+      <div className={styles.bar}>
+        <Link href="/" className={styles.brand} aria-label="Claire home">
+          <LogoMark className={styles.logo} />
+          <span>claire</span>
+        </Link>
         <nav className={styles.nav} aria-label="Primary">
-          {NAV_ITEMS.map((item) => (
-            <Link key={item.href} href={item.href} className={styles.navLink}>
-              {item.label}
-            </Link>
+          {MENUS.map((menu) => (
+            <div key={menu.label} className={styles.group}>
+              <button type="button" className={styles.trigger} aria-haspopup="true">
+                {menu.label}
+                <ChevronIcon className={styles.chevron} />
+              </button>
+              <div className={styles.menu}>
+                <ul>
+                  {menu.links.map((link) => (
+                    <li key={link.label}>
+                      <Link href={link.href} className={styles.item}>
+                        {link.logo && (
+                          <BrandLogo name={link.logo} size={20} className={styles.itemLogo} />
+                        )}
+                        <span className={styles.itemText}>
+                          <span>{link.label}</span>
+                          {link.description && <small>{link.description}</small>}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           ))}
         </nav>
-        <NotchCorner className={`${styles.corner} ${styles.cornerEnd}`} />
+        <div className={styles.actions}>
+          <Link href={GITHUB_URL} className={styles.link}>
+            GitHub
+          </Link>
+          <Link href="#early-access" className={styles.cta}>
+            Early access
+          </Link>
+        </div>
       </div>
-      <Link href="#sign-in" className={styles.cta}>
-        <span className={styles.ctaIcon}>
-          <ArrowRightIcon />
-        </span>
-        Sign in
-      </Link>
     </header>
   );
 }
