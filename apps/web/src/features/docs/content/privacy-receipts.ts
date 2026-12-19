@@ -9,6 +9,12 @@ export const PRIVACY_RECEIPTS_PAGE: DocPage = {
   intro: [
     "A transaction hash tells the user that something happened. A privacy receipt tells them what an observer can and cannot learn from it. Claire returns one for every payment, live or simulated, and it never claims more than the route that executed the payment provides.",
   ],
+  figure: {
+    src: "/docs/privacy-receipt-full.jpg",
+    alt: "A simulated privacy receipt for a Privacy Pools swap listing what was hidden, what was public and the checks",
+    caption:
+      "Each receipt lists what stayed hidden, what stayed public, whom you trusted and the checks the route ran",
+  },
   sections: [
     {
       id: "anatomy",

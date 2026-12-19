@@ -16,11 +16,18 @@ export type DocSection = {
   blocks: DocBlock[];
 };
 
+export type DocFigure = {
+  src: string;
+  alt: string;
+  caption: string;
+};
+
 export type DocPage = {
   slug: string;
   title: string;
   group: DocGroup;
   description: string;
   intro: string[];
+  figure?: DocFigure;
   sections: DocSection[];
 };

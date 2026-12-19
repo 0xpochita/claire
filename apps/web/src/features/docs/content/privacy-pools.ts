@@ -9,6 +9,11 @@ export const PRIVACY_POOLS_PAGE: DocPage = {
   intro: [
     "Privacy Pools v2 is a non-custodial shielded pool by 0xbow. Deposits become private notes that can be transferred inside the pool or withdrawn to any address with no on-chain link to the deposit. An Association Set Provider (ASP) screens every deposit, and only approved deposits can be spent privately. Claire uses the official `@0xbow/privacy-pools-v2-sdk`.",
   ],
+  figure: {
+    src: "/docs/private-yield-full.jpg",
+    alt: "Private yield with live Aave rates and pool sizes for ppUSDT, ppUSDC and ppETH",
+    caption: "Privacy Pools yield vaults with net APY and TVL read live from Aave and the pools",
+  },
   sections: [
     {
       id: "at-a-glance",

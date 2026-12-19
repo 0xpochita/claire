@@ -3,6 +3,7 @@ import Link from "next/link";
 import { docHref, editHref, getAdjacentPages } from "../services/navigation";
 import type { DocPage } from "../types";
 import { DocBlock } from "./doc-block";
+import { DocFigure } from "./doc-figure";
 import styles from "./docs-article.module.css";
 import { InlineText } from "./inline-text";
 
@@ -26,10 +27,13 @@ export function DocsArticle({ page }: DocsArticleProps) {
           <p className={styles.description}>{page.description}</p>
         </header>
         <div className={styles.body}>
-          {page.intro.map((text) => (
-            <p key={text} className={styles.intro}>
-              <InlineText text={text} />
-            </p>
+          {page.intro.map((text, index) => (
+            <div key={text} className={styles.introBlock}>
+              <p className={styles.intro}>
+                <InlineText text={text} />
+              </p>
+              {index === 0 && page.figure && <DocFigure figure={page.figure} priority />}
+            </div>
           ))}
           {page.sections.map((section) => (
             <section key={section.id} className={styles.section} aria-labelledby={section.id}>

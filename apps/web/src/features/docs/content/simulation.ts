@@ -8,6 +8,12 @@ export const SIMULATION_PAGE: DocPage = {
   intro: [
     "With `simulate: true`, `router.send` and `router.execute` run the same route logic as a live payment, but stop short of anything that moves funds. Each route checks what it can against live state and returns a receipt with `simulated: true` and a list of the checks that passed.",
   ],
+  figure: {
+    src: "/docs/simulation-confirm-full.jpg",
+    alt: "The confirm dialog in simulation with the note that nothing is signed or sent",
+    caption:
+      "In simulation the confirm dialog runs every check against live chain state and never asks for a signature",
+  },
   sections: [
     {
       id: "enable",

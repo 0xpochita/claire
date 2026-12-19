@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/config/site";
+
 import type { DocPage } from "../types";
 
 export const INTRODUCTION_PAGE: DocPage = {
@@ -10,7 +12,23 @@ export const INTRODUCTION_PAGE: DocPage = {
     "Claire is a private payments router. You describe a payment once, with an amount, a token, a chain and a recipient, and Claire asks Privacy Pools, Hinkal, NEAR Intents, AnomaPay and Zama for a quote at the same time. Every answer comes back in the same shape: how much arrives, what it costs, how long it takes, what the route hides, what stays public and who you have to trust.",
     "You execute the recommended route, or any other route your user prefers, and Claire returns a privacy receipt that never claims more than the route provides. Every HTTP call the router makes can travel through the Nym mixnet, so RPC providers, relayers and quote services never learn the user's IP address.",
   ],
+  figure: {
+    src: "/docs/router-quotes-full.jpg",
+    alt: "One BNB to USDT swap quoted by every route at once, with Privacy Pools ranked best",
+    caption:
+      "The router quotes Privacy Pools, Hinkal and NEAR Intents in parallel and explains why AnomaPay and Zama cannot serve this swap",
+  },
   sections: [
+    {
+      id: "try-it",
+      title: "Try it",
+      blocks: [
+        {
+          type: "paragraph",
+          text: `The app runs at [${SITE_URL}](${SITE_URL}). Open [the app](${SITE_URL}/app), connect a wallet and compare live quotes from every route before you write any code. Agents can read the docs as [llms.txt](${SITE_URL}/llms.txt) or [llms-full.txt](${SITE_URL}/llms-full.txt).`,
+        },
+      ],
+    },
     {
       id: "the-core-rule",
       title: "The core rule",

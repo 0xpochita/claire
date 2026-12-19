@@ -9,6 +9,11 @@ export const HOW_ROUTING_WORKS_PAGE: DocPage = {
   intro: [
     "A single call to `router.quote` fans out to every route at once. Each route answers with a quote or with a reason it cannot serve the payment, and the router turns those answers into one ranked list. This page explains each stage so you can predict which route will be recommended and why.",
   ],
+  figure: {
+    src: "/docs/send-quotes-full.jpg",
+    alt: "A private send quoted by every route with fees, timing and the reason for each unavailable route",
+    caption: "Every route answers in the same shape: amount received, fee, time and what it hides",
+  },
   sections: [
     {
       id: "parallel-quotes",
