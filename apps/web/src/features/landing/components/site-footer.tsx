@@ -7,7 +7,8 @@ import styles from "./site-footer.module.css";
 const PRODUCT_LINKS = [
   { label: "Routes", href: "#routes" },
   { label: "How it works", href: "#how-it-works" },
-  { label: "API & SDK", href: "#how-it-works" },
+  { label: "API & SDK", href: "/docs/quickstart" },
+  { label: "Docs", href: "/docs" },
   { label: "FAQ", href: "#faq" },
 ];
 

@@ -38,7 +38,8 @@ const MENUS: { label: string; links: MenuLink[] }[] = [
   {
     label: "Developers",
     links: [
-      { label: "API & SDK", href: "#how-it-works", description: "Typed quotes from one router" },
+      { label: "Docs", href: "/docs", description: "Guides and SDK reference" },
+      { label: "API & SDK", href: "/docs/quickstart", description: "Typed quotes from one router" },
       { label: "GitHub", href: GITHUB_URL, description: "Source code" },
     ],
   },
@@ -80,6 +81,9 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className={styles.actions}>
+          <Link href="/docs" className={styles.link}>
+            Docs
+          </Link>
           <Link href={GITHUB_URL} className={styles.link}>
             GitHub
           </Link>

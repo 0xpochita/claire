@@ -40,7 +40,7 @@ export function Hero() {
             <Link href="/app" className={styles.primary}>
               Launch app
             </Link>
-            <Link href="#how-it-works" className={styles.secondary}>
+            <Link href="/docs/quickstart" className={styles.secondary}>
               View the SDK
             </Link>
           </div>
