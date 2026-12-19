@@ -1,4 +1,5 @@
-import { BrandLogo } from "./brand-logo";
+import { BrandLogo } from "@/components/brand-logo";
+
 import type { Panel } from "./flow-data";
 import styles from "./flow-panel.module.css";
 

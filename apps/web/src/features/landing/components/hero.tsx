@@ -1,7 +1,8 @@
 import Link from "next/link";
 
+import { BrandLogo, type BrandName } from "@/components/brand-logo";
+
 import { ArrowRightIcon } from "./arrow-right-icon";
-import { BrandLogo, type BrandName } from "./brand-logo";
 import styles from "./hero.module.css";
 import { MoneyFlow } from "./money-flow";
 
@@ -36,8 +37,8 @@ export function Hero() {
             visible
           </p>
           <div className={styles.actions}>
-            <Link href="#early-access" className={styles.primary}>
-              Request early access
+            <Link href="/app" className={styles.primary}>
+              Launch app
             </Link>
             <Link href="#how-it-works" className={styles.secondary}>
               View the SDK

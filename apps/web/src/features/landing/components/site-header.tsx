@@ -1,8 +1,9 @@
 import Link from "next/link";
 
-import { BrandLogo, type BrandName } from "./brand-logo";
+import { BrandLogo, type BrandName } from "@/components/brand-logo";
+import { LogoMark } from "@/components/logo-mark";
+
 import { ChevronIcon } from "./chevron-icon";
-import { LogoMark } from "./logo-mark";
 import styles from "./site-header.module.css";
 
 type MenuLink = {
@@ -82,8 +83,8 @@ export function SiteHeader() {
           <Link href={GITHUB_URL} className={styles.link}>
             GitHub
           </Link>
-          <Link href="#early-access" className={styles.cta}>
-            Early access
+          <Link href="/app" className={styles.cta}>
+            Launch app
           </Link>
         </div>
       </div>

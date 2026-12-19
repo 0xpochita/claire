@@ -1,4 +1,4 @@
-import type { BrandName } from "./brand-logo";
+import type { BrandName } from "@/components/brand-logo";
 
 export type PanelRow = {
   label: string;
@@ -52,13 +52,13 @@ export const FLOWS: Flow[] = [
       },
       {
         title: "Choose a recipient",
-        text: "Send to an address or an X handle or a claim link",
+        text: "Send to any address or create a claim link",
         panel: {
           kind: "rows",
           heading: "New payment",
           rows: [
             { label: "Amount", value: "25 USDC" },
-            { label: "To", value: "@alice" },
+            { label: "To", value: "0x2d4b…0e58" },
             { label: "Chain", value: "Best route" },
           ],
           action: "Get quotes",
@@ -174,7 +174,7 @@ export const FLOWS: Flow[] = [
             '  kind: "send",',
             '  token: "USDC",',
             "  amount: 25_000_000n,",
-            '  recipient: "@alice",',
+            '  recipient: "0x2d4b…0e58",',
             "});",
           ],
         },

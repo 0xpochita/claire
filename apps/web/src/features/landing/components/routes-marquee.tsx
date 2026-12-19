@@ -1,4 +1,5 @@
-import { BrandLogo, type BrandName } from "./brand-logo";
+import { BrandLogo, type BrandName } from "@/components/brand-logo";
+
 import styles from "./routes-marquee.module.css";
 import { SectionTitle } from "./section-title";
 

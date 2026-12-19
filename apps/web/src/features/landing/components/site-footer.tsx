@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-import { BrandLogo, type BrandName } from "./brand-logo";
+import { BrandLogo, type BrandName } from "@/components/brand-logo";
+
 import styles from "./site-footer.module.css";
 
 const PRODUCT_LINKS = [
@@ -21,15 +22,15 @@ const ROUTE_LINKS: { label: string; href: string; logo: BrandName }[] = [
 
 export function SiteFooter() {
   return (
-    <footer id="early-access" className={styles.footer}>
+    <footer className={styles.footer}>
       <div className={styles.top}>
         <div className={styles.cta}>
           <h2 className={styles.title} data-split>
-            Request early access
+            Launch Claire
           </h2>
-          <p className={styles.text}>Claire launches in January 2027</p>
-          <Link href="https://github.com/0xpochita/claire" className={styles.button}>
-            View on GitHub
+          <p className={styles.text}>Send stablecoins privately on any chain</p>
+          <Link href="/app" className={styles.button}>
+            Launch app
           </Link>
         </div>
         <nav className={styles.columns} aria-label="Footer">

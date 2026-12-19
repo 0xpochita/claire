@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-import { BrandLogo, type BrandName } from "./brand-logo";
+import { BrandLogo, type BrandName } from "@/components/brand-logo";
+
 import styles from "./product-bento.module.css";
 
 const QUOTES: {
@@ -70,7 +71,7 @@ export function ProductBento() {
           <ul className={styles.quotes}>
             <li className={styles.request}>
               <span className={styles.mono}>router.quote()</span>
-              <span>25 USDC → @alice</span>
+              <span>25 USDC → 0x2d4b…0e58</span>
             </li>
             {QUOTES.map((quote) => (
               <li key={quote.label} className={quote.recommended ? styles.best : undefined}>

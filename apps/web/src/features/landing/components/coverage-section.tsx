@@ -1,4 +1,5 @@
-import { BrandLogo, type BrandName } from "./brand-logo";
+import { BrandLogo, type BrandName } from "@/components/brand-logo";
+
 import styles from "./coverage-section.module.css";
 import { RouteGlobe } from "./route-globe";
 import { SectionTitle } from "./section-title";

@@ -11,6 +11,9 @@ const LOGOS = {
   "BNB Chain": "bnb-chain",
   Base: "base",
   Arc: "arc",
+  USDC: "usdc",
+  USDT: "usdt",
+  Aave: "aave",
 } as const;
 
 export type BrandName = keyof typeof LOGOS;
