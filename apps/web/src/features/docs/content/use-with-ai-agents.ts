@@ -1,8 +1,10 @@
+import { SITE_URL } from "@/config/site";
+
 import type { DocPage } from "../types";
 
 const AGENT_PROMPT = `Integrate private payments into this app with @claire/router.
 
-Read the Claire docs first: <docs-host>/llms-full.txt
+Read the Claire docs first: ${SITE_URL}/llms-full.txt
 
 Requirements:
 1. Create one router with createRouter({ network, provider, fetch, simulate, endpoints }).
@@ -16,7 +18,7 @@ Requirements:
 
 const AGENTS_SNIPPET = `## Private payments with @claire/router
 
-- Docs for agents: <docs-host>/llms-full.txt
+- Docs for agents: ${SITE_URL}/llms-full.txt
 - Create a single router with createRouter and reuse it.
 - Quote before you send. Never call router.send without a fresh quote from router.quote whose status is "ready".
 - Always render the receipt fields hides, leaks and trust next to txHash. Never claim more privacy than the receipt lists.
@@ -94,7 +96,7 @@ export const USE_WITH_AI_AGENTS_PAGE: DocPage = {
         { type: "heading", text: "Cursor and other editors" },
         {
           type: "paragraph",
-          text: "In Cursor, open **Settings**, then **Indexing & Docs**, add `<docs-host>/llms-full.txt` as a docs source and reference it with `@Docs` in chat. Editors without a docs index can read the same URL when you paste it into the conversation. Pair it with the AGENTS.md snippet below so the rules apply to every task.",
+          text: "In Cursor, open **Settings**, then **Indexing & Docs**, add `${SITE_URL}/llms-full.txt` as a docs source and reference it with `@Docs` in chat. Editors without a docs index can read the same URL when you paste it into the conversation. Pair it with the AGENTS.md snippet below so the rules apply to every task.",
         },
       ],
     },
@@ -121,7 +123,7 @@ export const USE_WITH_AI_AGENTS_PAGE: DocPage = {
         {
           type: "callout",
           tone: "tip",
-          text: "Replace `<docs-host>` with the address where these docs are served. On a local checkout that is `http://localhost:3000`.",
+          text: `The prompt points at the hosted docs on ${SITE_URL}. If you self-host the docs, replace that address with your own, or with \`http://localhost:3000\` on a local checkout.`,
         },
       ],
     },

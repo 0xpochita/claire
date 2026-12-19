@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/config/site";
+
 import { DOC_PAGES } from "../content/doc-pages";
 import type { DocBlock, DocPage } from "../types";
 import { docHref, getPageGroups } from "./navigation";
@@ -42,7 +44,11 @@ function pageToMarkdown(page: DocPage) {
   return [
     `# ${page.title}`,
     `> ${page.description}`,
-    ...page.intro,
+    ...page.intro.slice(0, 1),
+    ...(page.figure
+      ? [`![${page.figure.alt}](${SITE_URL}${page.figure.src})`, page.figure.caption]
+      : []),
+    ...page.intro.slice(1),
     ...page.sections.flatMap((section) => [
       `## ${section.title}`,
       ...section.blocks.map(blockToMarkdown),
@@ -54,13 +60,15 @@ export function buildLlmsTxt() {
   const groups = getPageGroups().map(({ group, pages }) =>
     [
       `## ${group}`,
-      pages.map((page) => `- [${page.title}](${docHref(page)}): ${page.description}`).join("\n"),
+      pages
+        .map((page) => `- [${page.title}](${SITE_URL}${docHref(page)}): ${page.description}`)
+        .join("\n"),
     ].join("\n\n"),
   );
   return [
     "# Claire",
     `> ${SUMMARY}`,
-    "The full documentation as a single markdown file is at [/llms-full.txt](/llms-full.txt).",
+    `The app runs at ${SITE_URL}. The full documentation as a single markdown file is at [llms-full.txt](${SITE_URL}/llms-full.txt).`,
     ...groups,
   ].join("\n\n");
 }
