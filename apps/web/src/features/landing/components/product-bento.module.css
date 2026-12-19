@@ -1,0 +1,263 @@
+.section {
+  width: var(--container);
+  margin-inline: auto;
+  padding: 5rem 0;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 2vw + 1.5rem, 2.875rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.accent {
+  display: block;
+  color: var(--ink-subtle);
+}
+
+.partners {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.partnerLogos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.mono {
+  color: var(--ink);
+  font-size: 0.75rem;
+}
+
+.round {
+  border-radius: 0.375rem;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin-top: 2.5rem;
+  padding: 0.625rem;
+  border-radius: 1rem;
+  background: var(--panel);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.5rem;
+  border-radius: 0.625rem;
+  background: var(--card);
+}
+
+.router {
+  grid-column: span 4;
+  flex-direction: row;
+  gap: 2rem;
+}
+
+.receipt {
+  grid-column: span 2;
+}
+
+.stat {
+  grid-column: span 2;
+}
+
+.routerCopy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.cardTitle {
+  font-family: var(--font-sans);
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  max-width: 20rem;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.textSmall {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.button {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.375rem;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.quotes {
+  display: flex;
+  flex: 1.2;
+  flex-direction: column;
+  gap: 0.375rem;
+  list-style: none;
+}
+
+.quotes li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  background: #f5f5f7;
+  border-radius: 0.5rem;
+}
+
+.quotes .request {
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.quotes .best {
+  background: #e8e8ed;
+}
+
+.quoteText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.quoteText strong {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.quoteText small {
+  color: var(--ink-subtle);
+  font-size: 0.75rem;
+}
+
+.tag {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.625rem;
+}
+
+.paper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-bottom: auto;
+  padding: 1rem 1.125rem;
+  border-radius: 0.375rem;
+  background: #f7f6f1;
+  font-size: 0.75rem;
+}
+
+.paperHead {
+  padding-bottom: 0.5rem;
+}
+
+.paper span {
+  display: inline-block;
+  width: 4.5rem;
+  color: var(--ink-subtle);
+}
+
+.number {
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 4rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.logoRow {
+  display: flex;
+  margin-top: auto;
+}
+
+.stack {
+  margin-right: -0.5rem;
+  border: 2px solid var(--card);
+  border-radius: 999px;
+}
+
+.hops {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.hops span {
+  width: 1.75rem;
+  height: 1.75rem;
+  background: radial-gradient(circle, var(--ink) 28%, rgb(0 0 0 / 7%) 30%);
+  border-radius: 999px;
+}
+
+@media (max-width: 960px) {
+  .panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .router {
+    grid-column: span 2;
+    flex-direction: column;
+  }
+
+  .receipt,
+  .stat {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+
+  .router,
+  .receipt,
+  .stat {
+    grid-column: span 1;
+  }
+}
