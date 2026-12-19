@@ -1,0 +1,47 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.toggle[aria-checked="false"] {
+  border-color: #ff8a8a;
+  color: #ff8a8a;
+}
+
+.track {
+  display: inline-flex;
+  width: 1.6rem;
+  height: 0.95rem;
+  padding: 0.12rem;
+  border-radius: 999px;
+  background: var(--chip);
+  transition: background 150ms ease;
+}
+
+.thumb {
+  width: 0.71rem;
+  height: 0.71rem;
+  border-radius: 999px;
+  background: var(--text);
+  transition: transform 150ms ease;
+}
+
+.toggle[aria-checked="true"] .thumb {
+  transform: translateX(0.65rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .thumb {
+    transition: none;
+  }
+}
