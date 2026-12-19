@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 
 import { BrandLogo } from "@/components/brand-logo";
+import { useNetwork } from "@/features/network";
 import { formatAmount, shortenHex } from "@/lib/format";
 
 import type { Receipt } from "../types";
@@ -36,6 +37,7 @@ const ITEM = {
 export function ReceiptModal({ receipt, onClose }: ReceiptModalProps) {
   const [shown, setShown] = useState(receipt);
   const reduceMotion = useReducedMotion();
+  const network = useNetwork();
   if (receipt && receipt !== shown) {
     setShown(receipt);
   }
@@ -68,9 +70,17 @@ export function ReceiptModal({ receipt, onClose }: ReceiptModalProps) {
           label: "Trust",
           value: shown.route.trust.length > 0 ? shown.route.trust.join(" · ") : "None",
         },
-        { label: "Tx hash", value: shortenHex(shown.txHash, 10, 6) },
+        {
+          label: "Tx hash",
+          value: shown.simulated ? "Not sent in simulation" : shortenHex(shown.txHash, 10, 6),
+        },
       ]
     : [];
+
+  const explorer =
+    shown && !shown.simulated
+      ? network.chains[shown.chain.id]?.chain.blockExplorers?.default.url
+      : undefined;
 
   return (
     <Modal open={receipt !== null} title="Privacy receipt" onClose={onClose}>
@@ -88,7 +98,7 @@ export function ReceiptModal({ receipt, onClose }: ReceiptModalProps) {
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 500, damping: 22, delay: 0.1 }}
             >
-              {shown.action ?? KIND_LABELS[shown.kind]}
+              {shown.simulated ? "Simulated" : (shown.action ?? KIND_LABELS[shown.kind])}
             </motion.span>
             <strong>
               {formatAmount(shown.amount)} {shown.token.symbol}
@@ -109,6 +119,24 @@ export function ReceiptModal({ receipt, onClose }: ReceiptModalProps) {
               </motion.div>
             ))}
           </dl>
+          {shown.checks && shown.checks.length > 0 && (
+            <motion.ul className={styles.checks} variants={ITEM}>
+              {shown.checks.map((check) => (
+                <li key={check}>{check}</li>
+              ))}
+            </motion.ul>
+          )}
+          {explorer && (
+            <motion.a
+              className={styles.explorer}
+              variants={ITEM}
+              href={`${explorer}/tx/${shown.txHash}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View on explorer
+            </motion.a>
+          )}
           <motion.p className={styles.tip} variants={ITEM}>
             Wait before unshielding the same amount because matching amounts can link you
           </motion.p>

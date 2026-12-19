@@ -17,6 +17,7 @@ type TokenFieldProps = {
   token: Token;
   chain: Chain;
   balance: number;
+  price: number;
   amount: string;
   onAmountChange: (value: string) => void;
   onSelectToken?: () => void;
@@ -28,11 +29,12 @@ export function TokenField({
   token,
   chain,
   balance,
+  price,
   amount,
   onAmountChange,
   onSelectToken,
 }: TokenFieldProps) {
-  const usd = (Number(amount) || 0) * token.priceUsd;
+  const usd = (Number(amount) || 0) * price;
 
   return (
     <div className={styles.field}>

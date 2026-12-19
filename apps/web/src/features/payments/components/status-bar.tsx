@@ -1,27 +1,49 @@
+"use client";
+
+import { useEffect } from "react";
+
+import { ensureTunnel, useNetwork, useNym } from "@/features/network";
+
 import styles from "./status-bar.module.css";
 
-const STATS = [
-  { label: "Routes", value: "5" },
-  { label: "Chains", value: "4" },
-  { label: "Mixnet", value: "Online · 5 hops" },
-  { label: "Shielded volume", value: "$18,402,117" },
-];
+const MIXNET_LABELS = {
+  off: "Starting",
+  connecting: "Connecting",
+  ready: "Online",
+  failed: "Offline · direct",
+};
 
 export function StatusBar() {
+  const network = useNetwork();
+  const nym = useNym();
+
+  useEffect(() => {
+    if (nym.enabled) {
+      ensureTunnel().catch(() => undefined);
+    }
+  }, [nym.enabled]);
+
+  const stats = [
+    { label: "Network", value: network.name === "mainnet" ? "Mainnet" : "Testnet" },
+    { label: "Mixnet", value: nym.enabled ? MIXNET_LABELS[nym.status] : "Disabled" },
+    { label: "Routed calls", value: String(nym.routed) },
+    { label: "Direct calls", value: String(nym.direct) },
+  ];
+
   return (
     <footer className={styles.bar}>
       <div className={styles.stats}>
         <span className={styles.block}>
           <span className={styles.dot} />
-          54298352
+          {network.name === "mainnet" ? "BNB Chain" : "BNB Testnet"}
         </span>
-        {STATS.map((stat) => (
+        {stats.map((stat) => (
           <span key={stat.label} className={styles.stat}>
             {stat.label}: {stat.value}
           </span>
         ))}
       </div>
-      <span className={styles.version}>Ver. 0.1.0</span>
+      <span className={styles.version}>Ver. 0.2.0</span>
     </footer>
   );
 }

@@ -92,3 +92,25 @@
   flex-direction: column;
   gap: 1.2rem;
 }
+
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 10rem;
+  padding: 0.75rem 0.9rem 0.75rem 1.9rem;
+  overflow-y: auto;
+  border-radius: 0.6rem;
+  background: var(--field);
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.explorer {
+  color: var(--text);
+  font-size: 0.875rem;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

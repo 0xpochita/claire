@@ -1,27 +1,13 @@
 import type { BrandName } from "@/components/brand-logo";
+import type { ChainId, TokenSymbol } from "@/config/networks";
 
-export type ChainId = "ethereum" | "bnb" | "base" | "arc";
+import type { AdapterQuote, PaymentIntent } from "./adapters/route-adapter";
 
-export type TokenSymbol = "USDC" | "USDT" | "ETH" | "BNB";
+export type { ChainId, TokenSymbol } from "@/config/networks";
 
 export type PaymentKind = "send" | "swap" | "shield" | "unshield" | "yield";
 
 export type SendKind = Exclude<PaymentKind, "swap" | "yield">;
-
-export type YieldMode = "deposit" | "withdraw";
-
-export type YieldVault = {
-  id: string;
-  symbol: string;
-  asset: TokenSymbol;
-  chainId: ChainId;
-  underlying: string;
-  apy: number;
-  tvlUsd: number;
-  feeBps: number;
-};
-
-export type RecipientKind = "address" | "link";
 
 export type Hidden = "sender" | "receiver" | "amount" | "balance";
 
@@ -35,42 +21,15 @@ export type Token = {
   symbol: TokenSymbol;
   name: string;
   logo: BrandName;
-  priceUsd: number;
-};
-
-export type SwapSupport = {
-  venue: string;
-  chains: ChainId[];
-  feeBps: number;
-  etaSeconds: { min: number; max: number };
 };
 
 export type Route = {
   id: string;
   name: string;
   logo: BrandName;
-  chains: ChainId[];
-  tokens: TokenSymbol[];
-  feeBps: number;
-  etaSeconds: { min: number; max: number };
   hides: Hidden[];
   leaks: string[];
   trust: string[];
-  swap?: SwapSupport;
-};
-
-export type QuoteRequest = {
-  kind: PaymentKind;
-  chainId: ChainId;
-  token: TokenSymbol;
-  amount: number;
-};
-
-export type SwapRequest = {
-  chainId: ChainId;
-  from: TokenSymbol;
-  to: TokenSymbol;
-  amount: number;
 };
 
 export type ReadyQuote = {
@@ -83,6 +42,7 @@ export type ReadyQuote = {
   score: number;
   deltaPercent: number;
   best: boolean;
+  live?: { intent: PaymentIntent; quote: AdapterQuote };
 };
 
 export type FailedQuote = {
@@ -105,23 +65,8 @@ export type Receipt = {
   createdAt: string;
   output?: { token: Token; amount: number };
   action?: string;
+  simulated?: boolean;
+  checks?: string[];
 };
 
-export type ReceiptDraft = Omit<Receipt, "txHash" | "createdAt">;
-
-export type ShieldedHolding = {
-  routeId: string;
-  chainId: ChainId;
-  token: TokenSymbol;
-  amount: number;
-};
-
-export type PendingClaim = {
-  id: string;
-  from: string;
-  routeId: string;
-  chainId: ChainId;
-  token: TokenSymbol;
-  amount: number;
-  expiresInHours: number;
-};
+export type ReceiptDraft = Omit<Receipt, "txHash" | "createdAt" | "simulated" | "checks">;

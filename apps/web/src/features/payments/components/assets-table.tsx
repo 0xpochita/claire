@@ -1,16 +1,24 @@
 import { BrandLogo } from "@/components/brand-logo";
 import { formatAmount, formatUsd } from "@/lib/format";
 
-import type { AssetRow } from "../services/balance-service";
-import { findChain, findRoute, findToken } from "../services/catalog";
+import { findChain, findToken } from "../services/catalog";
+import type { ChainId, TokenSymbol } from "../types";
 import table from "./data-table.module.css";
 import { TokenAvatar } from "./token-avatar";
 
-type AssetsTableProps = {
-  rows: AssetRow[];
+export type AssetRow = {
+  chainId: ChainId;
+  token: TokenSymbol;
+  amount: number;
+  valueUsd: number;
 };
 
-export function AssetsTable({ rows }: AssetsTableProps) {
+type AssetsTableProps = {
+  rows: AssetRow[];
+  loading: boolean;
+};
+
+export function AssetsTable({ rows, loading }: AssetsTableProps) {
   return (
     <div className={table.scroll}>
       <table className={table.table}>
@@ -18,9 +26,7 @@ export function AssetsTable({ rows }: AssetsTableProps) {
           <tr>
             <th>Network</th>
             <th>Asset</th>
-            <th>Public</th>
-            <th>Shielded</th>
-            <th>Routes</th>
+            <th>Balance</th>
             <th className={table.end}>Value</th>
           </tr>
         </thead>
@@ -43,36 +49,7 @@ export function AssetsTable({ rows }: AssetsTableProps) {
                   </span>
                 </td>
                 <td>
-                  <span className={table.stack}>
-                    {formatAmount(row.publicAmount)} {token.symbol}
-                    <span className={table.pill}>
-                      {formatUsd(row.publicAmount * token.priceUsd)}
-                    </span>
-                  </span>
-                </td>
-                <td>
-                  <span className={table.stack}>
-                    {formatAmount(row.shieldedAmount)} {token.symbol}
-                    <span className={table.pill}>
-                      {formatUsd(row.shieldedAmount * token.priceUsd)}
-                    </span>
-                  </span>
-                </td>
-                <td>
-                  {row.routeIds.length > 0 ? (
-                    <span className={table.logos}>
-                      {row.routeIds.map((routeId) => (
-                        <BrandLogo
-                          key={routeId}
-                          name={findRoute(routeId).logo}
-                          size={22}
-                          className={table.logo}
-                        />
-                      ))}
-                    </span>
-                  ) : (
-                    <span className={table.muted}>None</span>
-                  )}
+                  {formatAmount(row.amount)} {token.symbol}
                 </td>
                 <td className={table.end}>{formatUsd(row.valueUsd)}</td>
               </tr>
@@ -80,7 +57,9 @@ export function AssetsTable({ rows }: AssetsTableProps) {
           })}
         </tbody>
       </table>
-      {rows.length === 0 && <p className={table.empty}>No assets match this filter</p>}
+      {rows.length === 0 && (
+        <p className={table.empty}>{loading ? "Reading balances" : "No assets on this network"}</p>
+      )}
     </div>
   );
 }

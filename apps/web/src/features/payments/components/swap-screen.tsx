@@ -1,12 +1,18 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
+import { PUBLIC_ENV } from "@/config/env";
+import { getTokenConfig } from "@/config/networks";
+import { setNymEnabled, useNetwork, useNym } from "@/features/network";
+import { useWallet } from "@/features/wallet";
 import { formatAmount } from "@/lib/format";
 
 import { useCountdown } from "../hooks/use-countdown";
-import { findChain, findToken, getBalance } from "../services/catalog";
-import { createTxHash, getSwapQuotes } from "../services/quote-service";
+import { usePrices } from "../hooks/use-prices";
+import { useRouteQuotes } from "../hooks/use-route-quotes";
+import { useTokenBalance } from "../hooks/use-token-balance";
+import { findChain, findToken } from "../services/catalog";
 import type { ChainId, ReadyQuote, Receipt, ReceiptDraft, TokenSymbol } from "../types";
 import { ConfirmModal } from "./confirm-modal";
 import { GearIcon } from "./icons/gear-icon";
@@ -30,40 +36,58 @@ export function SwapScreen() {
   const [toSymbol, setToSymbol] = useState<TokenSymbol>("BNB");
   const [amount, setAmount] = useState("");
   const [selectedId, setSelectedId] = useState<string>();
-  const [viaMixnet, setViaMixnet] = useState(true);
   const [picking, setPicking] = useState<Side | null>(null);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [draft, setDraft] = useState<ReceiptDraft | null>(null);
 
+  const network = useNetwork();
+  const { account } = useWallet();
+  const prices = usePrices();
+  const viaMixnet = useNym().enabled;
   const chain = findChain(chainId);
   const from = findToken(fromSymbol);
   const to = findToken(toSymbol);
-  const balance = getBalance(chainId, fromSymbol);
+  const balance = useTokenBalance(chainId, fromSymbol);
+  const toBalance = useTokenBalance(chainId, toSymbol);
   const numericAmount = Number(amount) || 0;
+  const fromPrice = prices[fromSymbol] ?? 0;
+  const toPrice = prices[toSymbol] ?? 0;
+  const distinct = fromSymbol !== toSymbol;
+  const overLimit =
+    network.name === "mainnet" && numericAmount * fromPrice > PUBLIC_ENV.NEXT_PUBLIC_MAX_USD_PER_TX;
 
-  const quotes = useMemo(
-    () =>
-      numericAmount > 0 && fromSymbol !== toSymbol
-        ? getSwapQuotes({ chainId, from: fromSymbol, to: toSymbol, amount: numericAmount })
-        : [],
-    [chainId, fromSymbol, toSymbol, numericAmount],
-  );
+  const { quotes, loading } = useRouteQuotes({
+    kind: "swap",
+    chainId,
+    token: fromSymbol,
+    outputToken: toSymbol,
+    amount: distinct ? amount : "",
+  });
   const readyQuotes = quotes.filter((quote): quote is ReadyQuote => quote.status === "ready");
   const activeQuote = readyQuotes.find((quote) => quote.route.id === selectedId) ?? readyQuotes[0];
   const countdown = useCountdown(QUOTE_TTL_SECONDS, quotes.length > 0);
 
-  const blocker =
-    fromSymbol === toSymbol
-      ? "Select two different tokens"
-      : numericAmount <= 0
-        ? "Enter an amount"
-        : numericAmount > balance
-          ? "Insufficient balance"
-          : !activeQuote
-            ? "No route available"
-            : null;
+  const blocker = !account
+    ? "Connect a wallet"
+    : !getTokenConfig(network.name, chainId, fromSymbol) ||
+        !getTokenConfig(network.name, chainId, toSymbol)
+      ? "Token not on this network"
+      : !distinct
+        ? "Select two different tokens"
+        : numericAmount <= 0
+          ? "Enter an amount"
+          : overLimit
+            ? "Above the per payment limit"
+            : loading
+              ? "Finding routes"
+              : !activeQuote
+                ? "No route available"
+                : null;
 
-  const rate = `1 ${from.symbol} ≈ ${formatAmount(from.priceUsd / to.priceUsd, 6)} ${to.symbol}`;
+  const rate =
+    fromPrice > 0 && toPrice > 0
+      ? `1 ${from.symbol} ≈ ${formatAmount(fromPrice / toPrice, 6)} ${to.symbol}`
+      : undefined;
 
   const flip = () => {
     setFromSymbol(toSymbol);
@@ -83,7 +107,7 @@ export function SwapScreen() {
       token: from,
       amount: numericAmount,
       output: { token: to, amount: activeQuote.receive },
-      recipient: "your shielded balance",
+      recipient: "your wallet",
       viaMixnet,
     });
   };
@@ -102,6 +126,7 @@ export function SwapScreen() {
             token={from}
             chain={chain}
             balance={balance}
+            price={fromPrice}
             amount={amount}
             onAmountChange={setAmount}
             onSelectToken={() => setPicking("from")}
@@ -114,7 +139,8 @@ export function SwapScreen() {
             readOnly
             token={to}
             chain={chain}
-            balance={getBalance(chainId, toSymbol)}
+            balance={toBalance}
+            price={toPrice}
             amount={activeQuote ? String(Number(activeQuote.receive.toFixed(6))) : ""}
             onAmountChange={() => undefined}
             onSelectToken={() => setPicking("to")}
@@ -124,7 +150,7 @@ export function SwapScreen() {
           quote={activeQuote}
           rate={rate}
           viaMixnet={viaMixnet}
-          onMixnetChange={setViaMixnet}
+          onMixnetChange={setNymEnabled}
         />
         <button
           type="button"
@@ -162,13 +188,9 @@ export function SwapScreen() {
         draft={draft}
         quote={activeQuote}
         onCancel={() => setDraft(null)}
-        onConfirm={(confirmed) => {
+        onComplete={(completed) => {
           setDraft(null);
-          setReceipt({
-            ...confirmed,
-            txHash: createTxHash(),
-            createdAt: new Date().toISOString(),
-          });
+          setReceipt(completed);
         }}
       />
       <ReceiptModal

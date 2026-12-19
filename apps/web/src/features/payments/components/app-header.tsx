@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 import { LogoMark } from "@/components/logo-mark";
-import { shortenHex } from "@/lib/format";
+import { NetworkSwitch, SimulationToggle } from "@/features/network";
+import { ConnectButton } from "@/features/wallet";
 
-import { WALLET_ADDRESS } from "../services/catalog";
 import styles from "./app-header.module.css";
 import { GearIcon } from "./icons/gear-icon";
 import { NavLinks } from "./nav-links";
@@ -19,13 +19,15 @@ export function AppHeader() {
         <NavLinks />
       </div>
       <div className={styles.right}>
+        <NetworkSwitch />
+        <SimulationToggle />
         <button type="button" className={styles.iconButton} aria-label="Settings">
           <GearIcon />
         </button>
         <span className={styles.walletMark} aria-hidden="true">
           <LogoMark />
         </span>
-        <span className={styles.wallet}>{shortenHex(WALLET_ADDRESS)}</span>
+        <ConnectButton />
       </div>
     </header>
   );

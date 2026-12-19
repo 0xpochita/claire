@@ -2,12 +2,16 @@
 
 import { useState } from "react";
 
+import { useNetwork } from "@/features/network";
+import { ConnectButton, useWallet } from "@/features/wallet";
 import { formatUsd } from "@/lib/format";
 
-import { getAssetRows, getTotals } from "../services/balance-service";
-import { findChain, findToken, RECEIPT_HISTORY, WALLET_ADDRESS } from "../services/catalog";
+import { usePrices } from "../hooks/use-prices";
+import { usePublicBalances } from "../hooks/use-public-balances";
+import { useReceipts } from "../hooks/use-receipts";
+import { findChain, findToken } from "../services/catalog";
 import type { PaymentKind, Receipt } from "../types";
-import { AssetsTable } from "./assets-table";
+import { type AssetRow, AssetsTable } from "./assets-table";
 import { CopyButton } from "./copy-button";
 import { SearchIcon } from "./icons/search-icon";
 import { ModeTabs } from "./mode-tabs";
@@ -35,27 +39,37 @@ const KIND_FILTERS: { id: KindFilter; label: string }[] = [
   { id: "yield", label: "Yield" },
 ];
 
-const ROWS = getAssetRows();
-const TOTALS = getTotals(ROWS);
-
 function matches(query: string, values: string[]) {
   const value = query.trim().toLowerCase();
   return value === "" || values.some((item) => item.toLowerCase().includes(value));
 }
 
 export function ProfileScreen() {
+  const { account } = useWallet();
+  const network = useNetwork();
+  const prices = usePrices();
+  const { balances, loading } = usePublicBalances();
+  const history = useReceipts();
   const [tab, setTab] = useState<Tab>("assets");
   const [query, setQuery] = useState("");
-  const [shieldedOnly, setShieldedOnly] = useState(false);
   const [kind, setKind] = useState<KindFilter>("all");
   const [open, setOpen] = useState<Receipt | null>(null);
 
-  const rows = ROWS.filter(
-    (row) =>
-      (!shieldedOnly || row.shieldedAmount > 0) &&
-      matches(query, [row.token, findToken(row.token).name, findChain(row.chainId).name]),
+  const allRows: AssetRow[] = balances
+    .map((balance) => ({
+      chainId: balance.chainId,
+      token: balance.token,
+      amount: balance.amount,
+      valueUsd: balance.amount * (prices[balance.token] ?? 0),
+    }))
+    .filter((row) => row.amount > 0)
+    .sort((left, right) => right.valueUsd - left.valueUsd);
+
+  const rows = allRows.filter((row) =>
+    matches(query, [row.token, findToken(row.token).name, findChain(row.chainId).name]),
   );
-  const receipts = RECEIPT_HISTORY.filter(
+
+  const receipts = history.filter(
     (receipt) =>
       (kind === "all" || receipt.kind === kind) &&
       matches(query, [
@@ -66,29 +80,41 @@ export function ProfileScreen() {
         receipt.kind,
       ]),
   );
-  const total = TOTALS.publicUsd + TOTALS.shieldedUsd;
+
+  const totalUsd = allRows.reduce((sum, row) => sum + row.valueUsd, 0);
+
+  if (!account) {
+    return (
+      <div className={styles.screen}>
+        <header className={styles.header}>
+          <div className={styles.titles}>
+            <h1>Profile</h1>
+            <p>Connect a wallet to read your balances and receipts</p>
+          </div>
+          <ConnectButton />
+        </header>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.screen}>
       <header className={styles.header}>
         <div className={styles.titles}>
           <h1>Profile</h1>
-          <p>Your private balances receive addresses and receipts in one place</p>
+          <p>Your balances receive address and receipts on {network.name}</p>
           <div className={styles.address}>
-            <WalletAvatar address={WALLET_ADDRESS} />
-            <code>{WALLET_ADDRESS}</code>
-            <CopyButton value={WALLET_ADDRESS} variant="icon" />
+            <WalletAvatar address={account} />
+            <code>{account}</code>
+            <CopyButton value={account} variant="icon" />
           </div>
         </div>
         <div className={styles.pills}>
           <span className={styles.pill}>
-            Public <strong>{formatUsd(TOTALS.publicUsd)}</strong>
+            Wallet <strong>{formatUsd(totalUsd)}</strong>
           </span>
           <span className={styles.pill}>
-            Shielded <strong>{formatUsd(TOTALS.shieldedUsd)}</strong>
-          </span>
-          <span className={styles.pill}>
-            Total <strong>{formatUsd(total)}</strong>
+            Receipts <strong>{history.length}</strong>
           </span>
         </div>
       </header>
@@ -104,20 +130,6 @@ export function ProfileScreen() {
                 setQuery("");
               }}
             />
-            {tab === "assets" && (
-              <button
-                type="button"
-                role="switch"
-                aria-checked={shieldedOnly}
-                className={styles.toggle}
-                onClick={() => setShieldedOnly(!shieldedOnly)}
-              >
-                Shielded only
-                <span className={styles.switch}>
-                  <span />
-                </span>
-              </button>
-            )}
             {tab === "receipts" && (
               <ModeTabs
                 label="Receipt type"
@@ -138,8 +150,8 @@ export function ProfileScreen() {
             </label>
           )}
         </div>
-        {tab === "assets" && <AssetsTable rows={rows} />}
-        {tab === "receive" && <ReceivePanel />}
+        {tab === "assets" && <AssetsTable rows={rows} loading={loading} />}
+        {tab === "receive" && <ReceivePanel address={account} />}
         {tab === "receipts" && <ReceiptsTable receipts={receipts} onOpen={setOpen} />}
       </section>
       <ReceiptModal receipt={open} onClose={() => setOpen(null)} />

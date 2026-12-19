@@ -3,9 +3,12 @@
 import { useState } from "react";
 
 import { BrandLogo } from "@/components/brand-logo";
+import { useNetwork } from "@/features/network";
 import { formatAmount, formatUsd } from "@/lib/format";
 
-import { CHAINS, getBalance, TOKENS } from "../services/catalog";
+import { usePrices } from "../hooks/use-prices";
+import { usePublicBalances } from "../hooks/use-public-balances";
+import { CHAINS, TOKENS } from "../services/catalog";
 import type { ChainId, Token, TokenSymbol } from "../types";
 import { SearchIcon } from "./icons/search-icon";
 import { Modal } from "./modal";
@@ -30,14 +33,23 @@ function matches(token: Token, query: string) {
 
 export function TokenModal({ open, chainId, onClose, onSelect }: TokenModalProps) {
   const [query, setQuery] = useState("");
-  const [activeChain, setActiveChain] = useState(chainId);
-  const chain = CHAINS.find((item) => item.id === activeChain) ?? CHAINS[0]!;
-  const tokens = TOKENS.filter((token) => matches(token, query));
-  const ranked = [...tokens].sort(
-    (left, right) =>
-      getBalance(activeChain, right.symbol) * right.priceUsd -
-      getBalance(activeChain, left.symbol) * left.priceUsd,
-  );
+  const [preferredChain, setActiveChain] = useState(chainId);
+  const network = useNetwork();
+  const prices = usePrices();
+  const { balances } = usePublicBalances();
+  const chains = CHAINS.filter((item) => network.chains[item.id] !== undefined);
+  const chain = chains.find((item) => item.id === preferredChain) ?? chains[0] ?? CHAINS[0]!;
+  const activeChain = chain.id;
+  const balanceOf = (symbol: TokenSymbol) =>
+    balances.find((item) => item.chainId === activeChain && item.token === symbol)?.amount ?? 0;
+  const available = TOKENS.filter((token) => network.chains[activeChain]?.tokens[token.symbol]);
+  const ranked = available
+    .filter((token) => matches(token, query))
+    .sort(
+      (left, right) =>
+        balanceOf(right.symbol) * (prices[right.symbol] ?? 0) -
+        balanceOf(left.symbol) * (prices[left.symbol] ?? 0),
+    );
 
   return (
     <Modal open={open} title="Select a token" onClose={onClose}>
@@ -50,7 +62,7 @@ export function TokenModal({ open, chainId, onClose, onSelect }: TokenModalProps
         />
       </label>
       <div className={styles.chains} role="radiogroup" aria-label="Chain">
-        {CHAINS.map((item) => (
+        {chains.map((item) => (
           <button
             key={item.id}
             type="button"
@@ -67,7 +79,7 @@ export function TokenModal({ open, chainId, onClose, onSelect }: TokenModalProps
       </div>
       <p className={styles.caption}>Common tokens</p>
       <div className={styles.common}>
-        {TOKENS.map((token) => (
+        {available.map((token) => (
           <button
             key={token.symbol}
             type="button"
@@ -82,7 +94,7 @@ export function TokenModal({ open, chainId, onClose, onSelect }: TokenModalProps
       <p className={styles.caption}>Tokens on {chain.name}</p>
       <ul className={styles.list}>
         {ranked.map((token) => {
-          const balance = getBalance(activeChain, token.symbol);
+          const balance = balanceOf(token.symbol);
           return (
             <li key={token.symbol}>
               <button
@@ -97,7 +109,7 @@ export function TokenModal({ open, chainId, onClose, onSelect }: TokenModalProps
                 </span>
                 <span className={styles.balance}>
                   <strong>{formatAmount(balance)}</strong>
-                  <small>{formatUsd(balance * token.priceUsd)}</small>
+                  <small>{formatUsd(balance * (prices[token.symbol] ?? 0))}</small>
                 </span>
               </button>
             </li>

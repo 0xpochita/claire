@@ -4,9 +4,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 import { BrandLogo } from "@/components/brand-logo";
+import { useNetwork, useSimulation } from "@/features/network";
+import { useWallet } from "@/features/wallet";
 import { formatAmount, formatEta, formatUsd } from "@/lib/format";
 
-import type { ReadyQuote, ReceiptDraft } from "../types";
+import { findAdapter } from "../adapters/registry";
+import type { RouteId } from "../adapters/route-adapter";
+import { addReceipt } from "../services/receipt-store";
+import type { ReadyQuote, Receipt, ReceiptDraft } from "../types";
 import styles from "./confirm-modal.module.css";
 import { Modal } from "./modal";
 
@@ -14,7 +19,7 @@ type ConfirmModalProps = {
   draft: ReceiptDraft | null;
   quote: ReadyQuote | undefined;
   onCancel: () => void;
-  onConfirm: (draft: ReceiptDraft) => void;
+  onComplete: (receipt: Receipt) => void;
 };
 
 const TITLES = {
@@ -25,58 +30,76 @@ const TITLES = {
   yield: "Confirm yield",
 };
 
-const STEP_MS = 700;
-
-function stepsFor(draft: ReceiptDraft) {
-  const network = draft.viaMixnet ? "Broadcasting through Nym" : "Broadcasting";
-  if (draft.kind === "swap") {
-    return ["Locking the quote", `Swapping with ${draft.route.name}`, network];
-  }
-  if (draft.kind === "yield") {
-    return ["Sizing the yield shares", "Generating the proof", network];
-  }
-  return ["Generating the proof", "Signing the transaction", network];
-}
-
-export function ConfirmModal({ draft, quote, onCancel, onConfirm }: ConfirmModalProps) {
+export function ConfirmModal({ draft, quote, onCancel, onComplete }: ConfirmModalProps) {
   const [shown, setShown] = useState(draft);
-  const [step, setStep] = useState(-1);
-  const timers = useRef<number[]>([]);
+  const [steps, setSteps] = useState<string[]>([]);
+  const [running, setRunning] = useState(false);
+  const [error, setError] = useState<string>();
+  const controller = useRef<AbortController | null>(null);
+  const network = useNetwork();
+  const simulation = useSimulation();
+  const { account } = useWallet();
 
   if (draft && draft !== shown) {
     setShown(draft);
-    setStep(-1);
+    setSteps([]);
+    setRunning(false);
+    setError(undefined);
   }
 
-  useEffect(() => {
-    const pending = timers.current;
-    return () => pending.forEach((timer) => window.clearTimeout(timer));
-  }, []);
+  useEffect(() => () => controller.current?.abort(), []);
 
-  const processing = step >= 0;
-  const steps = shown ? stepsFor(shown) : [];
+  const mode = simulation.active ? "simulate" : "live";
+
+  const run = async (confirmed: ReceiptDraft) => {
+    const live = quote?.live;
+    const adapter = findAdapter(confirmed.route.id as RouteId);
+    if (!live || !adapter || !account) {
+      throw new Error("Connect a wallet and pick a route first");
+    }
+    controller.current = new AbortController();
+    const execution = adapter.execute(live.intent, live.quote, {
+      network,
+      account,
+      mode,
+      signal: controller.current.signal,
+    });
+    const labels: string[] = [];
+    for (;;) {
+      const next = await execution.next();
+      if (next.done) {
+        const receipt: Receipt = {
+          ...confirmed,
+          txHash: next.value.txHash,
+          createdAt: new Date().toISOString(),
+          simulated: next.value.simulated ?? false,
+          checks: next.value.checks,
+        };
+        addReceipt(network.name, account, receipt);
+        onComplete(receipt);
+        return;
+      }
+      labels.push(next.value.label);
+      setSteps([...labels]);
+    }
+  };
 
   const confirm = () => {
-    if (!shown || processing) {
+    if (!shown || running) {
       return;
     }
-    setStep(0);
-    timers.current = steps.map((_, index) =>
-      window.setTimeout(
-        () => {
-          if (index === steps.length - 1) {
-            onConfirm(shown);
-            return;
-          }
-          setStep(index + 1);
-        },
-        STEP_MS * (index + 1),
-      ),
-    );
+    setError(undefined);
+    setSteps([]);
+    setRunning(true);
+    run(shown)
+      .catch((reason: unknown) => {
+        setError(reason instanceof Error ? reason.message : "Transaction failed");
+      })
+      .finally(() => setRunning(false));
   };
 
   const cancel = () => {
-    if (!processing) {
+    if (!running) {
       onCancel();
     }
   };
@@ -85,6 +108,11 @@ export function ConfirmModal({ draft, quote, onCancel, onConfirm }: ConfirmModal
     <Modal open={draft !== null} title={shown ? TITLES[shown.kind] : ""} onClose={cancel}>
       {shown && (
         <div className={styles.body}>
+          {mode === "simulate" && (
+            <p className={styles.simulation}>
+              Simulation on mainnet. Real quotes and chain state. Nothing is signed or sent
+            </p>
+          )}
           <div className={styles.summary}>
             <span className={styles.caption}>{shown.action ?? `You ${shown.kind}`}</span>
             <strong>
@@ -139,8 +167,9 @@ export function ConfirmModal({ draft, quote, onCancel, onConfirm }: ConfirmModal
               <dd>{shown.viaMixnet ? "Nym mixnet" : "Clearnet"}</dd>
             </div>
           </dl>
+          {error && <p className={styles.error}>{error}</p>}
           <AnimatePresence mode="wait" initial={false}>
-            {processing ? (
+            {running ? (
               <motion.ol
                 key="steps"
                 className={styles.steps}
@@ -150,10 +179,8 @@ export function ConfirmModal({ draft, quote, onCancel, onConfirm }: ConfirmModal
               >
                 {steps.map((label, index) => (
                   <li
-                    key={label}
-                    className={
-                      index < step ? styles.done : index === step ? styles.active : styles.waiting
-                    }
+                    key={`${index}-${label}`}
+                    className={index < steps.length - 1 ? styles.done : styles.active}
                   >
                     <span className={styles.dot} />
                     {label}
@@ -172,7 +199,7 @@ export function ConfirmModal({ draft, quote, onCancel, onConfirm }: ConfirmModal
                   Cancel
                 </button>
                 <button type="button" className={styles.confirm} onClick={confirm}>
-                  Confirm
+                  {error ? "Try again" : mode === "simulate" ? "Run simulation" : "Confirm"}
                 </button>
               </motion.div>
             )}

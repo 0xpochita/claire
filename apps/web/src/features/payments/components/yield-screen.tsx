@@ -3,23 +3,17 @@
 import { useState } from "react";
 
 import { BrandLogo } from "@/components/brand-logo";
-import { formatAmount, formatUsd } from "@/lib/format";
+import { setNymEnabled, useNetwork, useNym } from "@/features/network";
+import { useWallet } from "@/features/wallet";
+import { formatAmount } from "@/lib/format";
 
-import {
-  findChain,
-  findRoute,
-  findToken,
-  findVault,
-  getBalance,
-  YIELD_POSITIONS,
-  YIELD_VAULTS,
-} from "../services/catalog";
-import { createTxHash } from "../services/quote-service";
-import { estimateYearly, netApy, positionUsd } from "../services/yield-service";
-import type { Receipt, ReceiptDraft, YieldMode } from "../types";
+import { usePrices } from "../hooks/use-prices";
+import { useRouteQuotes } from "../hooks/use-route-quotes";
+import { useTokenBalance } from "../hooks/use-token-balance";
+import { useYieldVaults } from "../hooks/use-yield-vaults";
+import { findChain, findRoute, findToken } from "../services/catalog";
+import type { ReadyQuote, Receipt, ReceiptDraft } from "../types";
 import { ConfirmModal } from "./confirm-modal";
-import { GearIcon } from "./icons/gear-icon";
-import { ModeTabs } from "./mode-tabs";
 import { ReceiptModal } from "./receipt-modal";
 import styles from "./send-screen.module.css";
 import surface from "./surface.module.css";
@@ -28,54 +22,72 @@ import { TokenField } from "./token-field";
 import { VaultCard } from "./vault-card";
 import yieldStyles from "./yield-screen.module.css";
 
-const MODES: { id: YieldMode; label: string }[] = [
-  { id: "deposit", label: "Deposit" },
-  { id: "withdraw", label: "Withdraw" },
-];
-
 const PRIVACY_POOLS = findRoute("privacy-pools");
 
 export function YieldScreen() {
-  const [mode, setMode] = useState<YieldMode>("deposit");
-  const [vaultId, setVaultId] = useState(YIELD_VAULTS[0]?.id ?? "");
+  const [vaultId, setVaultId] = useState("");
   const [amount, setAmount] = useState("");
-  const [viaMixnet, setViaMixnet] = useState(true);
   const [draft, setDraft] = useState<ReceiptDraft | null>(null);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
 
-  const vault = findVault(vaultId);
-  const token = findToken(vault.asset);
-  const chain = findChain(vault.chainId);
-  const position = YIELD_POSITIONS[vault.id] ?? 0;
-  const balance = mode === "deposit" ? getBalance(vault.chainId, vault.asset) : position;
+  const network = useNetwork();
+  const { account } = useWallet();
+  const prices = usePrices();
+  const viaMixnet = useNym().enabled;
+  const { vaults, loading } = useYieldVaults();
+  const vault = vaults.find((item) => item.config.id === vaultId) ?? vaults[0];
+  const asset = vault?.config.asset ?? "USDT";
+  const chainId = vault?.config.chainId ?? "bnb";
+  const token = findToken(asset);
+  const chain = findChain(chainId);
+  const balance = useTokenBalance(chainId, asset);
   const numericAmount = Number(amount) || 0;
-  const totalPositionUsd = YIELD_VAULTS.reduce(
-    (sum, item) => sum + positionUsd(item, YIELD_POSITIONS[item.id] ?? 0),
-    0,
+
+  const { quotes, loading: quoting } = useRouteQuotes({
+    kind: "yield",
+    chainId,
+    token: asset,
+    amount: vault ? amount : "",
+  });
+  const quote = quotes.find(
+    (item): item is ReadyQuote => item.status === "ready" && item.route.id === "privacy-pools",
+  );
+  const failure = quotes.find(
+    (item) => item.status === "failed" && item.route.id === "privacy-pools",
   );
 
-  const blocker =
-    numericAmount <= 0
-      ? "Enter an amount"
-      : numericAmount > balance
-        ? mode === "deposit"
+  const blocker = !vault
+    ? network.name === "mainnet"
+      ? "Loading vaults"
+      : "Yield runs on mainnet"
+    : !account
+      ? "Connect a wallet"
+      : numericAmount <= 0
+        ? "Enter an amount"
+        : numericAmount > balance
           ? "Insufficient balance"
-          : "Exceeds your position"
-        : null;
+          : quoting
+            ? "Checking the vault"
+            : !quote
+              ? failure?.status === "failed"
+                ? failure.reason
+                : "Vault unavailable"
+              : null;
+
+  const yearly = vault ? (numericAmount * vault.netApy) / 100 : 0;
 
   const submit = () => {
-    if (blocker) {
+    if (blocker || !vault) {
       return;
     }
     setDraft({
       kind: "yield",
-      action: mode === "deposit" ? "Deposit to yield" : "Withdraw from yield",
+      action: "Deposit to yield",
       route: PRIVACY_POOLS,
       chain,
       token,
       amount: numericAmount,
-      recipient:
-        mode === "deposit" ? `your private ${vault.symbol} position` : "your shielded balance",
+      recipient: `your private ${vault.config.symbol} position`,
       viaMixnet,
     });
   };
@@ -84,90 +96,82 @@ export function YieldScreen() {
     <div className={styles.screen}>
       <section className={styles.widget} aria-label="Private yield">
         <div className={styles.widgetHead}>
-          <ModeTabs
-            label="Yield action"
-            options={MODES}
-            value={mode}
-            onChange={(next) => {
-              setMode(next);
-              setAmount("");
-            }}
-          />
-          <button type="button" className={styles.iconButton} aria-label="Yield settings">
-            <GearIcon />
-          </button>
+          <h2 className={surface.title}>Private yield</h2>
         </div>
         <TokenField
-          label={mode === "deposit" ? "Deposit" : "Withdraw"}
+          label="Deposit"
           token={token}
           chain={chain}
           balance={balance}
+          price={prices[asset] ?? 0}
           amount={amount}
           onAmountChange={setAmount}
         />
-        <dl className={yieldStyles.details}>
-          <div>
-            <dt>Vault</dt>
-            <dd className={yieldStyles.withLogo}>
-              <TokenAvatar token={token} chain={chain} size={20} />
-              {vault.symbol} on {chain.name}
-            </dd>
-          </div>
-          <div>
-            <dt>Earns from</dt>
-            <dd className={yieldStyles.withLogo}>
-              <BrandLogo name="Aave" size={18} className={yieldStyles.logo} />
-              {vault.underlying}
-            </dd>
-          </div>
-          <div>
-            <dt>Net APY</dt>
-            <dd>{netApy(vault).toFixed(2)}%</dd>
-          </div>
-          <div>
-            <dt>Yearly estimate</dt>
-            <dd className={yieldStyles.withLogo}>
-              <BrandLogo name={token.logo} size={18} className={yieldStyles.logo} />
-              {formatAmount(estimateYearly(vault, numericAmount || position), 4)} {token.symbol}
-            </dd>
-          </div>
-          <div>
-            <dt>Performance fee</dt>
-            <dd>{vault.feeBps / 100}% of yield</dd>
-          </div>
-          <div>
-            <dt>Hides</dt>
-            <dd className={`${yieldStyles.withLogo} ${yieldStyles.capitalize}`}>
-              <BrandLogo name={PRIVACY_POOLS.logo} size={18} className={yieldStyles.logo} />
-              {PRIVACY_POOLS.hides.join(" · ")}
-            </dd>
-          </div>
-          <div>
-            <dt className={yieldStyles.withLogo}>
-              <BrandLogo name="Nym" size={18} className={yieldStyles.logo} />
-              Route via Nym
-            </dt>
-            <dd>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={viaMixnet}
-                aria-label="Route requests through the Nym mixnet"
-                className={yieldStyles.switch}
-                onClick={() => setViaMixnet(!viaMixnet)}
-              >
-                <span />
-              </button>
-            </dd>
-          </div>
-        </dl>
+        {vault && (
+          <dl className={yieldStyles.details}>
+            <div>
+              <dt>Vault</dt>
+              <dd className={yieldStyles.withLogo}>
+                <TokenAvatar token={token} chain={chain} size={20} />
+                {vault.config.symbol} on {chain.name}
+              </dd>
+            </div>
+            <div>
+              <dt>Earns from</dt>
+              <dd className={yieldStyles.withLogo}>
+                <BrandLogo name="Aave" size={18} className={yieldStyles.logo} />
+                {vault.config.source}
+              </dd>
+            </div>
+            <div>
+              <dt>Net APY</dt>
+              <dd>{vault.netApy.toFixed(2)}%</dd>
+            </div>
+            <div>
+              <dt>Yearly estimate</dt>
+              <dd className={yieldStyles.withLogo}>
+                <BrandLogo name={token.logo} size={18} className={yieldStyles.logo} />
+                {formatAmount(yearly, 4)} {token.symbol}
+              </dd>
+            </div>
+            <div>
+              <dt>Performance fee</dt>
+              <dd>{vault.config.feeBps / 100}% of yield</dd>
+            </div>
+            <div>
+              <dt>Hides</dt>
+              <dd className={`${yieldStyles.withLogo} ${yieldStyles.capitalize}`}>
+                <BrandLogo name={PRIVACY_POOLS.logo} size={18} className={yieldStyles.logo} />
+                {PRIVACY_POOLS.hides.join(" · ")}
+              </dd>
+            </div>
+            <div>
+              <dt className={yieldStyles.withLogo}>
+                <BrandLogo name="Nym" size={18} className={yieldStyles.logo} />
+                Route via Nym
+              </dt>
+              <dd>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={viaMixnet}
+                  aria-label="Route requests through the Nym mixnet"
+                  className={yieldStyles.switch}
+                  onClick={() => setNymEnabled(!viaMixnet)}
+                >
+                  <span />
+                </button>
+              </dd>
+            </div>
+          </dl>
+        )}
         <button
           type="button"
           className={styles.submit}
           disabled={blocker !== null}
           onClick={submit}
         >
-          {blocker ?? (mode === "deposit" ? "Deposit privately" : "Withdraw privately")}
+          {blocker ?? "Deposit privately"}
         </button>
         <p className={yieldStyles.powered}>
           Powered by
@@ -180,21 +184,27 @@ export function YieldScreen() {
           <h2 id="vaults-title" className={surface.title}>
             Yield vaults
           </h2>
-          <span className={yieldStyles.total}>Your yield {formatUsd(totalPositionUsd)}</span>
+          <span className={yieldStyles.total}>Live from Aave and the pool</span>
         </header>
         <div className={yieldStyles.list}>
-          {YIELD_VAULTS.map((item) => (
+          {vaults.map((item) => (
             <VaultCard
-              key={item.id}
+              key={item.config.id}
               vault={item}
-              position={YIELD_POSITIONS[item.id] ?? 0}
-              selected={item.id === vault.id}
+              selected={item.config.id === vault?.config.id}
               onSelect={() => {
-                setVaultId(item.id);
+                setVaultId(item.config.id);
                 setAmount("");
               }}
             />
           ))}
+          {vaults.length === 0 && (
+            <p className={surface.muted}>
+              {network.name === "mainnet" && loading
+                ? "Reading vaults from chain"
+                : "Privacy Pools yield is live on mainnet only"}
+            </p>
+          )}
         </div>
         <p className={surface.muted}>
           Yield positions stay inside the shielded pool and cannot be batched or used for stealth
@@ -203,15 +213,11 @@ export function YieldScreen() {
       </section>
       <ConfirmModal
         draft={draft}
-        quote={undefined}
+        quote={quote}
         onCancel={() => setDraft(null)}
-        onConfirm={(confirmed) => {
+        onComplete={(completed) => {
           setDraft(null);
-          setReceipt({
-            ...confirmed,
-            txHash: createTxHash(),
-            createdAt: new Date().toISOString(),
-          });
+          setReceipt(completed);
         }}
       />
       <ReceiptModal

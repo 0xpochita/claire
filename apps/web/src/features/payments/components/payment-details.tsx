@@ -27,7 +27,6 @@ export function PaymentDetails({ quote, rate, viaMixnet, onMixnetChange }: Payme
             <>
               <BrandLogo name={quote.route.logo} size={14} className={styles.logo} />
               {quote.route.name}
-              {quote.route.swap && rate !== undefined ? ` via ${quote.route.swap.venue}` : ""}
             </>
           ) : (
             "--"
