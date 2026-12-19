@@ -1,0 +1,57 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 40rem;
+}
+
+.center {
+  align-items: center;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  align-self: flex-start;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+.center .eyebrow {
+  align-self: center;
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 2vw + 1.5rem, 2.875rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.accent {
+  display: block;
+  color: var(--ink-subtle);
+}
+
+.description {
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.dark .eyebrow,
+.dark .title {
+  color: #f4f4f8;
+}
+
+.dark .accent {
+  color: rgb(244 244 248 / 50%);
+}
+
+.dark .description {
+  color: rgb(244 244 248 / 65%);
+}
