@@ -1,2 +1,9 @@
+export { CoverageSection } from "./components/coverage-section";
+export { FaqSection } from "./components/faq-section";
 export { Hero } from "./components/hero";
+export { LandingMotion } from "./components/landing-motion";
+export { ProductBento } from "./components/product-bento";
+export { RoutesMarquee } from "./components/routes-marquee";
+export { SiteFooter } from "./components/site-footer";
 export { SiteHeader } from "./components/site-header";
+export { StepsSection } from "./components/steps-section";
