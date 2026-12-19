@@ -1,0 +1,5 @@
+.section {
+  width: min(100% - 2rem, 84rem);
+  margin-inline: auto;
+  padding: 6rem 0;
+}

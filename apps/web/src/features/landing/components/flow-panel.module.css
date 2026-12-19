@@ -1,0 +1,136 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  width: 100%;
+  min-height: 15rem;
+  padding: 1.125rem;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+  font-size: 0.75rem;
+}
+
+.dark {
+  background: #161617;
+  color: #f5f5f7;
+}
+
+.heading {
+  padding-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.dark .heading {
+  color: rgb(245 245 247 / 60%);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.row dt {
+  color: var(--ink-subtle);
+}
+
+.row dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 500;
+  text-align: right;
+}
+
+.hidden {
+  color: #1a7f4b;
+}
+
+.public {
+  color: #c2272d;
+}
+
+.logo {
+  border-radius: 0.25rem;
+}
+
+.action {
+  margin-top: auto;
+  padding: 0.5rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 500;
+  text-align: center;
+}
+
+.routes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  list-style: none;
+}
+
+.routes li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+  background: #f5f5f7;
+  border-radius: 0.5rem;
+}
+
+.routes .best {
+  background: #e8e8ed;
+}
+
+.routeText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.routeText strong {
+  font-weight: 500;
+}
+
+.routeText small {
+  overflow: hidden;
+  color: var(--ink-subtle);
+  font-size: 0.6875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag {
+  padding: 0.0625rem 0.4375rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.625rem;
+}
+
+.code {
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.7;
+}
+
+.code span {
+  display: block;
+  white-space: pre;
+}
