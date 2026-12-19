@@ -1,0 +1,30 @@
+{
+  "name": "@claire/router",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./networks": "./src/networks.ts",
+    "./prices": "./src/prices.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "eslint": "10.9.1",
+    "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "@0xbow/privacy-pools-v2-sdk": "1.1.0",
+    "@anomaorg/anoma-app-sdk": "2.0.1",
+    "@hinkal/common": "0.4.2",
+    "@zama-fhe/sdk": "3.9.2",
+    "ethers": "6.17.0",
+    "viem": "2.58.14",
+    "zod": "4.6.7"
+  }
+}

@@ -11,14 +11,10 @@
     "check-types": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@0xbow/privacy-pools-v2-sdk": "1.1.0",
-    "@anomaorg/anoma-app-sdk": "2.0.1",
+    "@claire/router": "workspace:*",
     "@gsap/react": "2.1.2",
-    "@hinkal/common": "0.4.2",
     "@nymproject/mix-fetch": "3.1.2",
     "@repo/ui": "workspace:*",
-    "@zama-fhe/sdk": "3.9.2",
-    "ethers": "6.17.0",
     "gsap": "3.15.1",
     "motion": "15.0.3",
     "next": "16.3.8",

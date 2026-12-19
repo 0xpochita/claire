@@ -35,30 +35,18 @@ importers:
 
   apps/web:
     dependencies:
-      '@0xbow/privacy-pools-v2-sdk':
-        specifier: 1.1.0
-        version: 1.1.0(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)
-      '@anomaorg/anoma-app-sdk':
-        specifier: 2.0.1
-        version: 2.0.1(viem@2.58.14(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)(zod@4.6.7))(zod@4.6.7)
+      '@claire/router':
+        specifier: workspace:*
+        version: link:../../packages/router
       '@gsap/react':
         specifier: 2.1.2
         version: 2.1.2(gsap@3.15.1)(react@19.2.8)
-      '@hinkal/common':
-        specifier: 0.4.2
-        version: 0.4.2(bufferutil@4.2.0)(debug@4.4.3(supports-color@7.2.0))(fastestsmallesttextencoderdecoder@1.0.22)(supports-color@7.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)
       '@nymproject/mix-fetch':
         specifier: 3.1.2
         version: 3.1.2
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@zama-fhe/sdk':
-        specifier: 3.9.2
-        version: 3.9.2(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@6.1.0))(typescript@7.0.2)(viem@2.58.14(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)(zod@4.6.7))
-      ethers:
-        specifier: 6.17.0
-        version: 6.17.0(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       gsap:
         specifier: 3.15.1
         version: 3.15.1
@@ -144,6 +132,43 @@ importers:
       typescript-eslint:
         specifier: 8.75.0
         version: 8.75.0(eslint@10.9.1(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+
+  packages/router:
+    dependencies:
+      '@0xbow/privacy-pools-v2-sdk':
+        specifier: 1.1.0
+        version: 1.1.0(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)
+      '@anomaorg/anoma-app-sdk':
+        specifier: 2.0.1
+        version: 2.0.1(viem@2.58.14(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)(zod@4.6.7))(zod@4.6.7)
+      '@hinkal/common':
+        specifier: 0.4.2
+        version: 0.4.2(bufferutil@4.2.0)(debug@4.4.3(supports-color@7.2.0))(fastestsmallesttextencoderdecoder@1.0.22)(supports-color@7.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)
+      '@zama-fhe/sdk':
+        specifier: 3.9.2
+        version: 3.9.2(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@6.1.0))(typescript@7.0.2)(viem@2.58.14(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)(zod@4.6.7))
+      ethers:
+        specifier: 6.17.0
+        version: 6.17.0(bufferutil@4.2.0)(utf-8-validate@6.1.0)
+      viem:
+        specifier: 2.58.14
+        version: 2.58.14(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)(zod@4.6.7)
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@repo/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      eslint:
+        specifier: 10.9.1
+        version: 10.9.1(jiti@2.7.0)(supports-color@7.2.0)
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
 
   packages/typescript-config: {}
 
