@@ -1,10 +1,21 @@
 :root {
-  color-scheme: dark;
-  --background: #05050a;
-  --foreground: #f5f5f7;
-  --muted: rgb(245 245 247 / 62%);
-  --line: rgb(255 255 255 / 8%);
-  --line-strong: rgb(255 255 255 / 14%);
+  color-scheme: light;
+  --page: #ffffff;
+  --ink: #0e0f1c;
+  --ink-muted: rgb(14 15 28 / 62%);
+  --ink-subtle: rgb(14 15 28 / 42%);
+  --rule: rgb(14 15 28 / 10%);
+  --panel: #eceef3;
+  --card: #ffffff;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --accent: #1d1d1f;
+  --accent-ink: #1d1d1f;
+  --accent-soft: rgb(0 0 0 / 5%);
+  --night: #090a14;
+  --container: min(100% - 2rem, 76rem);
   --frame-width: min(100% - 4rem, 100rem);
 }
 
@@ -14,14 +25,30 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: #ffffff;
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
-  outline: 2px solid #8b7bff;
+  outline: 2px solid #0071e3;
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --frame-width: min(100% - 2.5rem, 100rem);
+  }
 }
