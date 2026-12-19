@@ -1,0 +1,19 @@
+.amount {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 1.35rem;
+}
+
+.amount strong {
+  font-weight: 700;
+}
+
+.fraction {
+  color: var(--muted);
+}
+
+.unit {
+  margin-left: 0.45rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}

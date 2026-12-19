@@ -1,0 +1,113 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.label,
+.balance {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.balance {
+  text-transform: none;
+}
+
+.token {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 8.7rem;
+  padding: 0.525rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.token:hover {
+  border-color: var(--line-strong);
+}
+
+.tokenText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.tokenText strong {
+  font-size: 1.05rem;
+}
+
+.tokenText small {
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.chevron {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--muted);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 2.1rem;
+  text-align: right;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--subtle);
+}
+
+.usd {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.presets {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.preset {
+  padding: 0.225rem 0.45rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: var(--chip);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.preset:hover {
+  background: var(--chip-hover);
+}

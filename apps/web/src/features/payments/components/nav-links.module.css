@@ -1,0 +1,34 @@
+.nav {
+  display: flex;
+  gap: 1.875rem;
+}
+
+.link {
+  color: var(--subtle);
+  font-size: 1.0625rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 150ms ease;
+}
+
+.link:hover,
+.link[aria-current="page"] {
+  color: var(--text);
+}
+
+@media (max-width: 760px) {
+  .nav {
+    gap: 1rem;
+  }
+
+  .link {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    display: none;
+  }
+}

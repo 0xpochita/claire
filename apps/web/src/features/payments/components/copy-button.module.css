@@ -1,0 +1,49 @@
+.button {
+  flex: none;
+  min-width: 4.2rem;
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--chip);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--chip-hover);
+}
+
+.icon {
+  display: grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.icon:hover {
+  background: var(--chip);
+  color: var(--text);
+}
+
+.icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    transition: none;
+  }
+}

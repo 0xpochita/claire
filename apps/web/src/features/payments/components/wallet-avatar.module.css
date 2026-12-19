@@ -1,0 +1,8 @@
+.avatar {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  margin-right: 0.35rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%);
+}

@@ -1,0 +1,33 @@
+.app {
+  --text: #ffffff;
+  --muted: #a3a3a3;
+  --subtle: #6b6b6b;
+  --card: #1c1c1c;
+  --field: #161616;
+  --chip: #3f3f3f;
+  --chip-hover: #525252;
+  --line: rgb(255 255 255 / 9%);
+  --line-strong: rgb(255 255 255 / 18%);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: linear-gradient(180deg, #000000 0%, #070707 35%, #262626 75%, #5c5c5c 100%);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 7.2rem 1.2rem 3.6rem;
+}
+
+@media (max-width: 860px) {
+  .main {
+    padding-top: 2.4rem;
+  }
+}

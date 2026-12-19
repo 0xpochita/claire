@@ -1,0 +1,154 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table th {
+  padding: 0.75rem 1.05rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.85rem 1.05rem;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  transition: background 120ms ease;
+}
+
+.table tbody tr:hover {
+  background: rgb(255 255 255 / 3%);
+}
+
+.end {
+  text-align: right;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.asset {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.asset span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.asset small,
+.sub {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.pill {
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem;
+  background: var(--chip);
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.badge {
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.3rem;
+  background: var(--chip);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.logos {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo {
+  margin-left: -0.3rem;
+  border: 1.5px solid var(--card);
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.logo:first-child {
+  margin-left: 0;
+}
+
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.action {
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text);
+  color: #000000;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.ghost {
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.empty {
+  padding: 2.4rem 1.05rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table tbody tr {
+    transition: none;
+  }
+}
+
+.action:disabled {
+  background: var(--chip);
+  color: var(--subtle);
+  cursor: not-allowed;
+}

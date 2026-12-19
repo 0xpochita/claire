@@ -1,0 +1,19 @@
+.avatar {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.token {
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.chain {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  background: #ffffff;
+  border: 1.5px solid var(--card);
+  border-radius: 999px;
+}

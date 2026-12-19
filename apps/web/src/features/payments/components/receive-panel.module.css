@@ -1,0 +1,43 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.claimBar {
+  display: flex;
+  gap: 0.6rem;
+  padding: 1.05rem 1.05rem 0;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.input:focus {
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.input::placeholder {
+  color: var(--subtle);
+}
+
+.hint {
+  padding: 0.6rem 1.05rem 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.heading {
+  padding: 1.5rem 1.05rem 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}

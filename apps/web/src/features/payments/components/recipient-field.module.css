@@ -1,0 +1,74 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.receive {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.kinds {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.kind {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.825rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.kind[aria-checked="true"] {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.input {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.05rem;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--line-strong);
+}
+
+.input::placeholder {
+  color: var(--subtle);
+}
+
+.note {
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  background: var(--field);
+  color: var(--muted);
+  font-size: 0.9rem;
+}

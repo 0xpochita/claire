@@ -1,0 +1,25 @@
+.powered {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.logos {
+  display: inline-flex;
+}
+
+.logo {
+  margin-left: -0.3rem;
+  border: 1.5px solid var(--card);
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.logo:first-child {
+  margin-left: 0;
+}
