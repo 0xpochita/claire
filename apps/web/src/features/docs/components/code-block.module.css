@@ -1,0 +1,42 @@
+.block {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #111112;
+  color: #f5f5f7;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+}
+
+.title {
+  overflow: hidden;
+  color: rgb(245 245 247 / 55%);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pre {
+  overflow-x: auto;
+  padding: 1rem 1.125rem 1.125rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.pre:focus-visible {
+  outline-offset: -2px;
+}
+
+.wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

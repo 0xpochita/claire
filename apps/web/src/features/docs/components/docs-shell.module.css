@@ -1,0 +1,31 @@
+.shell {
+  min-height: 100svh;
+  background: var(--page);
+  color: var(--ink);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 17.5rem minmax(0, 1fr);
+}
+
+.sidebar {
+  border-right: 1px solid var(--rule);
+}
+
+.main {
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 3.5rem;
+    z-index: 15;
+    border-right: 0;
+  }
+}
