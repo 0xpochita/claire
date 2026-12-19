@@ -1,6 +1,6 @@
+import type { NetworkConfig, YieldVaultConfig } from "@claire/router";
 import { encodeFunctionData, formatUnits, type Hex, hexToBigInt, parseAbi, slice } from "viem";
 
-import type { NetworkConfig, YieldVaultConfig } from "@/config/networks";
 import { getPublicClient } from "@/features/wallet";
 
 const RAY = 1e27;

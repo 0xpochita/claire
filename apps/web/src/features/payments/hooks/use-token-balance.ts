@@ -1,9 +1,9 @@
 "use client";
 
+import { NATIVE_TOKEN } from "@claire/router";
 import { useEffect, useState } from "react";
 import { erc20Abi, formatUnits } from "viem";
 
-import { NATIVE_TOKEN } from "@/config/networks";
 import { useNetwork } from "@/features/network";
 import { getPublicClient, useWallet } from "@/features/wallet";
 

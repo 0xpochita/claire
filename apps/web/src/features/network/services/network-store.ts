@@ -1,4 +1,8 @@
-import { DEFAULT_NETWORK, NETWORK_NAMES, type NetworkName } from "@/config/networks";
+import { NETWORK_NAMES, type NetworkName } from "@claire/router";
+
+import { PUBLIC_ENV } from "@/config/env";
+
+const DEFAULT_NETWORK = PUBLIC_ENV.NEXT_PUBLIC_NETWORK;
 
 const STORAGE_KEY = "claire:network";
 const listeners = new Set<() => void>();

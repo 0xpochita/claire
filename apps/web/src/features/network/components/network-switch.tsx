@@ -1,6 +1,7 @@
 "use client";
 
-import { NETWORK_NAMES, NETWORKS } from "@/config/networks";
+import { NETWORK_NAMES, NETWORKS } from "@claire/router";
+
 import { switchChain, useWallet } from "@/features/wallet";
 
 import { useNetwork } from "../hooks/use-network";

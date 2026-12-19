@@ -8,8 +8,7 @@ import { useNetwork, useSimulation } from "@/features/network";
 import { useWallet } from "@/features/wallet";
 import { formatAmount, formatEta, formatUsd } from "@/lib/format";
 
-import { findAdapter } from "../adapters/registry";
-import type { RouteId } from "../adapters/route-adapter";
+import { getRouter } from "../services/private-router";
 import { addReceipt } from "../services/receipt-store";
 import type { ReadyQuote, Receipt, ReceiptDraft } from "../types";
 import styles from "./confirm-modal.module.css";
@@ -52,36 +51,34 @@ export function ConfirmModal({ draft, quote, onCancel, onComplete }: ConfirmModa
   const mode = simulation.active ? "simulate" : "live";
 
   const run = async (confirmed: ReceiptDraft) => {
-    const live = quote?.live;
-    const adapter = findAdapter(confirmed.route.id as RouteId);
-    if (!live || !adapter || !account) {
+    if (!quote || !account) {
       throw new Error("Connect a wallet and pick a route first");
     }
     controller.current = new AbortController();
-    const execution = adapter.execute(live.intent, live.quote, {
-      network,
-      account,
-      mode,
-      signal: controller.current.signal,
-    });
     const labels: string[] = [];
-    for (;;) {
-      const next = await execution.next();
-      if (next.done) {
-        const receipt: Receipt = {
-          ...confirmed,
-          txHash: next.value.txHash,
-          createdAt: new Date().toISOString(),
-          simulated: next.value.simulated ?? false,
-          checks: next.value.checks,
-        };
-        addReceipt(network.name, account, receipt);
-        onComplete(receipt);
-        return;
-      }
-      labels.push(next.value.label);
-      setSteps([...labels]);
-    }
+    const privacy = await getRouter(network.name, simulation.active).send(quote.live, {
+      account,
+      signal: controller.current.signal,
+      onStep: (step) => {
+        labels.push(step.label);
+        setSteps([...labels]);
+      },
+    });
+    const receipt: Receipt = {
+      ...confirmed,
+      route: {
+        ...confirmed.route,
+        hides: privacy.hides,
+        leaks: privacy.leaks,
+        trust: privacy.trust,
+      },
+      txHash: privacy.txHash,
+      createdAt: privacy.createdAt,
+      simulated: privacy.simulated,
+      checks: privacy.checks,
+    };
+    addReceipt(network.name, account, receipt);
+    onComplete(receipt);
   };
 
   const confirm = () => {

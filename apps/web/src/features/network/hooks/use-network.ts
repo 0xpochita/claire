@@ -1,8 +1,7 @@
 "use client";
 
+import { NETWORKS } from "@claire/router";
 import { useSyncExternalStore } from "react";
-
-import { NETWORKS } from "@/config/networks";
 
 import { getNetworkName, getServerNetworkName, subscribeNetwork } from "../services/network-store";
 

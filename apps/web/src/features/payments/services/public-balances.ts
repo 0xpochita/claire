@@ -1,11 +1,6 @@
+import { type ChainId, NATIVE_TOKEN, type NetworkConfig, type TokenSymbol } from "@claire/router";
 import { type Address, erc20Abi, formatUnits } from "viem";
 
-import {
-  type ChainId,
-  NATIVE_TOKEN,
-  type NetworkConfig,
-  type TokenSymbol,
-} from "@/config/networks";
 import { getPublicClient } from "@/features/wallet";
 
 export type PublicBalance = {

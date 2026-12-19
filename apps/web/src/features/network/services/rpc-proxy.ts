@@ -1,8 +1,8 @@
 import "server-only";
 
+import { findChainConfigById } from "@claire/router/networks";
 import { z } from "zod";
 
-import { findChainConfigById } from "@/config/networks";
 import { SERVER_ENV } from "@/config/server-env";
 
 const ALLOWED_METHODS = new Set([

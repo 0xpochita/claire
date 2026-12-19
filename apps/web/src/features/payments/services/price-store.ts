@@ -1,11 +1,8 @@
-import { z } from "zod";
+import { parsePrices } from "@claire/router/prices";
 
 import { routedFetch } from "@/features/network";
 
-import type { TokenSymbol } from "../types";
-
 const REFRESH_MS = 60_000;
-const pricesSchema = z.record(z.string(), z.number());
 const listeners = new Set<() => void>();
 const EMPTY: Record<string, number> = {};
 let prices = EMPTY;
@@ -16,7 +13,7 @@ function load() {
   loading ??= routedFetch("/api/prices")
     .then((response) => response.json())
     .then((body: unknown) => {
-      prices = pricesSchema.parse(body);
+      prices = parsePrices(body);
       loadedAt = Date.now();
       listeners.forEach((listener) => listener());
     })
@@ -45,8 +42,4 @@ export function getPrices() {
 
 export function getServerPrices() {
   return EMPTY;
-}
-
-export function priceOf(symbol: TokenSymbol) {
-  return prices[symbol] ?? 0;
 }

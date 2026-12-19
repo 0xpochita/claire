@@ -1,33 +1,15 @@
 import "server-only";
 
-import { z } from "zod";
+import { type Prices, pricesFromTokens } from "@claire/router/prices";
 
 const TOKENS_URL = "https://1click.chaindefuser.com/v0/tokens";
 const CACHE_MS = 60_000;
-const SOURCES = [
-  { symbol: "BNB", blockchain: "bsc" },
-  { symbol: "USDT", blockchain: "bsc" },
-  { symbol: "USDC", blockchain: "bsc" },
-  { symbol: "ETH", blockchain: "eth" },
-];
 
-const tokensSchema = z.array(
-  z.object({ symbol: z.string(), blockchain: z.string(), price: z.coerce.number() }),
-);
-
-let cached: { at: number; prices: Record<string, number> } | undefined;
+let cached: { at: number; prices: Prices } | undefined;
 
 async function fetchPrices() {
   const response = await fetch(TOKENS_URL, { cache: "no-store" });
-  const tokens = tokensSchema.parse(await response.json());
-  return Object.fromEntries(
-    SOURCES.flatMap(({ symbol, blockchain }) => {
-      const match = tokens.find(
-        (token) => token.symbol === symbol && token.blockchain === blockchain && token.price > 0,
-      );
-      return match ? [[symbol, match.price]] : [];
-    }),
-  );
+  return pricesFromTokens(await response.json());
 }
 
 export async function getPrices() {

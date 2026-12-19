@@ -1,3 +1,5 @@
+import type { RouteId } from "@claire/router";
+
 import { BrandLogo } from "@/components/brand-logo";
 
 import { findRoute } from "../services/catalog";
@@ -5,7 +7,7 @@ import { CopyButton } from "./copy-button";
 import table from "./data-table.module.css";
 import styles from "./receive-panel.module.css";
 
-const ADDRESS_ROUTES = [
+const ADDRESS_ROUTES: { id: RouteId; note: string }[] = [
   { id: "privacy-pools", note: "Private transfer once your pool account is registered" },
   { id: "hinkal", note: "Private routing from any sender to this address" },
   { id: "near", note: "Confidential payout to this address on BNB Chain" },

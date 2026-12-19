@@ -1,15 +1,5 @@
-import {
-  type Account,
-  type Address,
-  type Chain,
-  createWalletClient,
-  custom,
-  type EIP1193Provider,
-  getAddress,
-  numberToHex,
-  type Transport,
-  type WalletClient,
-} from "viem";
+import { switchChain as switchProviderChain } from "@claire/router";
+import { type Address, type Chain, type EIP1193Provider, getAddress } from "viem";
 
 export type WalletSnapshot = {
   available: boolean;
@@ -22,7 +12,7 @@ const SERVER_SNAPSHOT: WalletSnapshot = { available: false };
 let snapshot: WalletSnapshot = SERVER_SNAPSHOT;
 let bound = false;
 
-function getProvider() {
+export function getProvider() {
   if (typeof window === "undefined") {
     return undefined;
   }
@@ -97,29 +87,5 @@ export async function switchChain(chain: Chain) {
   if (!provider) {
     throw new Error("No browser wallet found");
   }
-  const chainId = numberToHex(chain.id);
-  try {
-    await provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId }] });
-  } catch {
-    await provider.request({
-      method: "wallet_addEthereumChain",
-      params: [
-        {
-          chainId,
-          chainName: chain.name,
-          nativeCurrency: chain.nativeCurrency,
-          rpcUrls: [...chain.rpcUrls.default.http],
-          blockExplorerUrls: chain.blockExplorers ? [chain.blockExplorers.default.url] : undefined,
-        },
-      ],
-    });
-  }
-}
-
-export function getWalletClient(chain: Chain): WalletClient<Transport, Chain, Account> {
-  const provider = getProvider();
-  if (!provider || !snapshot.account) {
-    throw new Error("Connect a wallet first");
-  }
-  return createWalletClient({ account: snapshot.account, chain, transport: custom(provider) });
+  await switchProviderChain(provider, chain);
 }

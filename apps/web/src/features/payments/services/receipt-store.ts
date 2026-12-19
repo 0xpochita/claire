@@ -1,4 +1,4 @@
-import type { NetworkName } from "@/config/networks";
+import type { NetworkName } from "@claire/router";
 
 import type { Receipt } from "../types";
 

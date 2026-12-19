@@ -1,3 +1,7 @@
+import { type RouteId, ROUTES as ROUTE_INFO } from "@claire/router";
+
+import type { BrandName } from "@/components/brand-logo";
+
 import type { Chain, ChainId, Route, Token, TokenSymbol } from "../types";
 
 export const CHAINS: Chain[] = [
@@ -14,48 +18,18 @@ export const TOKENS: Token[] = [
   { symbol: "ETH", name: "Ether", logo: "Ethereum" },
 ];
 
-export const ROUTES: Route[] = [
-  {
-    id: "privacy-pools",
-    name: "Privacy Pools",
-    logo: "Privacy Pools",
-    hides: ["sender", "receiver", "amount"],
-    leaks: ["Deposit into the pool"],
-    trust: ["ASP approval"],
-  },
-  {
-    id: "anomapay",
-    name: "AnomaPay",
-    logo: "AnomaPay",
-    hides: ["sender", "receiver", "amount"],
-    leaks: ["Deposit into the pool"],
-    trust: ["Prover backend builds the proof"],
-  },
-  {
-    id: "zama",
-    name: "Zama",
-    logo: "Zama",
-    hides: ["amount", "balance"],
-    leaks: ["Sender and receiver addresses"],
-    trust: [],
-  },
-  {
-    id: "hinkal",
-    name: "Hinkal",
-    logo: "Hinkal",
-    hides: ["sender", "receiver", "amount"],
-    leaks: ["Deposit into the pool"],
-    trust: ["Proving enclave"],
-  },
-  {
-    id: "near",
-    name: "NEAR Intents",
-    logo: "NEAR Intents",
-    hides: ["sender", "receiver", "amount"],
-    leaks: ["Origin deposit and destination payout"],
-    trust: ["Permissioned private shard"],
-  },
-];
+const ROUTE_LOGOS: Record<RouteId, BrandName> = {
+  "privacy-pools": "Privacy Pools",
+  anomapay: "AnomaPay",
+  zama: "Zama",
+  hinkal: "Hinkal",
+  near: "NEAR Intents",
+};
+
+export const ROUTES: Route[] = ROUTE_INFO.map((route) => ({
+  ...route,
+  logo: ROUTE_LOGOS[route.id],
+}));
 
 export function findChain(id: ChainId) {
   return CHAINS.find((chain) => chain.id === id) ?? CHAINS[0]!;
@@ -65,6 +39,6 @@ export function findToken(symbol: TokenSymbol) {
   return TOKENS.find((token) => token.symbol === symbol) ?? TOKENS[0]!;
 }
 
-export function findRoute(id: string) {
+export function findRoute(id: RouteId) {
   return ROUTES.find((route) => route.id === id) ?? ROUTES[0]!;
 }

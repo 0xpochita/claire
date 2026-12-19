@@ -1,15 +1,10 @@
+import type { ChainId, PaymentKind, RouteInfo, RouteQuote, TokenSymbol } from "@claire/router";
+
 import type { BrandName } from "@/components/brand-logo";
-import type { ChainId, TokenSymbol } from "@/config/networks";
 
-import type { AdapterQuote, PaymentIntent } from "./adapters/route-adapter";
-
-export type { ChainId, TokenSymbol } from "@/config/networks";
-
-export type PaymentKind = "send" | "swap" | "shield" | "unshield" | "yield";
+export type { ChainId, PaymentKind, TokenSymbol } from "@claire/router";
 
 export type SendKind = Exclude<PaymentKind, "swap" | "yield">;
-
-export type Hidden = "sender" | "receiver" | "amount" | "balance";
 
 export type Chain = {
   id: ChainId;
@@ -23,13 +18,8 @@ export type Token = {
   logo: BrandName;
 };
 
-export type Route = {
-  id: string;
-  name: string;
+export type Route = RouteInfo & {
   logo: BrandName;
-  hides: Hidden[];
-  leaks: string[];
-  trust: string[];
 };
 
 export type ReadyQuote = {
@@ -39,10 +29,9 @@ export type ReadyQuote = {
   receive: number;
   receiveUsd: number;
   feeUsd: number;
-  score: number;
   deltaPercent: number;
   best: boolean;
-  live?: { intent: PaymentIntent; quote: AdapterQuote };
+  live: RouteQuote;
 };
 
 export type FailedQuote = {

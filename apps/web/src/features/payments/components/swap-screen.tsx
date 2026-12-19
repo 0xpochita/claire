@@ -1,9 +1,9 @@
 "use client";
 
+import { getTokenConfig } from "@claire/router";
 import { useState } from "react";
 
 import { PUBLIC_ENV } from "@/config/env";
-import { getTokenConfig } from "@/config/networks";
 import { setNymEnabled, useNetwork, useNym } from "@/features/network";
 import { useWallet } from "@/features/wallet";
 import { formatAmount } from "@/lib/format";

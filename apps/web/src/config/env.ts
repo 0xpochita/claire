@@ -17,8 +17,6 @@ const publicEnvSchema = z.object({
   NEXT_PUBLIC_ANOMA_ENVIO_URL: optionalUrl,
 });
 
-export type NetworkName = z.infer<typeof publicEnvSchema>["NEXT_PUBLIC_NETWORK"];
-
 export const PUBLIC_ENV = publicEnvSchema.parse({
   NEXT_PUBLIC_NETWORK: process.env.NEXT_PUBLIC_NETWORK,
   NEXT_PUBLIC_MAX_USD_PER_TX: process.env.NEXT_PUBLIC_MAX_USD_PER_TX,
