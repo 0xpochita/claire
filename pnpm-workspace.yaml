@@ -2,4 +2,11 @@ packages:
   - "apps/*"
   - "packages/*"
 
+allowBuilds:
+  "@trufflesuite/bigint-buffer": false
+  bigint-buffer: false
+  blake-hash: false
+  bufferutil: false
+  utf-8-validate: false
+
 saveExact: true
